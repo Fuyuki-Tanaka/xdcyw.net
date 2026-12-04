@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>司法試験人生スロット</title>
+<meta name="description" content="大学1年から修習まで12回スロットを回して、あなたの法曹人生を決める。回すのはスロット、書くのは答案。">
+<!-- OGP / X (Twitter) Card: シェア時にサムネイルを表示 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xdcyw.net/shihoshiken-slot/">
+<meta property="og:site_name" content="司法試験人生スロット">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="司法試験人生スロット">
+<meta property="og:description" content="大学1年から修習まで12回スロットを回して、あなたの法曹人生を決める。回すのはスロット、書くのは答案。">
+<meta property="og:image" content="https://xdcyw.net/shihoshiken-slot/assets/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="司法試験人生スロット ― 大学1年から司法修習まで、全12回で法曹人生が決まる">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="司法試験人生スロット">
+<meta name="twitter:description" content="大学1年から修習まで12回スロットを回して、あなたの法曹人生を決める。回すのはスロット、書くのは答案。">
+<meta name="twitter:image" content="https://xdcyw.net/shihoshiken-slot/assets/ogp.png">
+<meta name="twitter:image:alt" content="司法試験人生スロット ― 大学1年から司法修習まで、全12回で法曹人生が決まる">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 司法試験人生スロット: 答案用紙と朱の判子 =====
+   地は六法の紙。罫は答案用紙のマス目、左端に朱の綴じ線。
+   合格のときだけ朱が画面いっぱいに効く。 */
+:root{
+  --paper:#f7f1e3; --paper2:#efe6cf; --card:#fffdf6;
+  --ink:#1c1a15; --ink2:#57503f; --ink3:#8a8168;
+  --line:#d9cfb2; --line2:#b9ac85;
+  --shu:#c0391f; --shu-d:#962712; --shu-soft:#f3d9cf;
+  --ai:#27436e; --ai-soft:#dbe4f2;
+  --kin:#a5813c;
+  --good:#2e7d4f; --bad:#c0391f;
+  --disp:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --ui:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --num:"Barlow Condensed","Avenir Next Condensed",sans-serif;
+  --ease:cubic-bezier(.22,.9,.28,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#171512; --paper2:#1f1c17; --card:#23201a;
+    --ink:#f0e9d8; --ink2:#c9c0a8; --ink3:#8f8672;
+    --line:#3d382c; --line2:#5d5540;
+    --shu:#e0573d; --shu-d:#c0391f; --shu-soft:#46231c;
+    --ai:#8fb0e8; --ai-soft:#26334d;
+    --kin:#c9a45c;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--ui);color:var(--ink);overflow:hidden;overscroll-behavior:none;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(140,125,85,.10) 27px 28px),
+    var(--paper2);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;min-height:36px}
+input{font:inherit}
+[hidden]{display:none!important}
+
+/* ---------- 枠: 一枚の答案用紙 ---------- */
+.stage{height:100dvh;display:flex;align-items:stretch;justify-content:center}
+.phone{
+  position:relative;width:min(100vw,460px);height:100dvh;overflow:hidden;isolation:isolate;container-type:inline-size;
+  background:
+    linear-gradient(90deg,transparent 0 34px,var(--shu) 34px 36px,transparent 36px),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(140,125,85,.13) 27px 28px),
+    var(--paper);
+  user-select:none;-webkit-user-select:none;
+}
+@media (min-width:720px){
+  .stage{align-items:center;padding:22px 0}
+  .phone{height:min(100dvh - 44px,900px);border:1px solid var(--line2);box-shadow:0 24px 60px rgba(30,20,5,.35),0 0 0 6px var(--card),0 0 0 7px var(--line2)}
+}
+.phone.shake{animation:shk .4s linear}
+.phone.shake-l{animation:shk .8s linear}
+@keyframes shk{15%{transform:translate(-5px,2px)}35%{transform:translate(5px,-3px)}55%{transform:translate(-4px,-2px)}75%{transform:translate(3px,3px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding-left:36px}
+.scr.is-on{display:flex}
+.scr.is-in{animation:scrIn .38s var(--ease) both}
+@keyframes scrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- 共通部品 ---------- */
+.rule-head{display:flex;align-items:center;gap:10px}
+.rule-head::before,.rule-head::after{content:"";height:3px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);flex:1}
+.rule-head span{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.34em;text-indent:.34em;color:var(--ink2);white-space:nowrap}
+.hanko{
+  display:inline-grid;place-items:center;width:52px;height:52px;border-radius:8px;flex:none;
+  border:3px solid var(--shu);color:var(--shu);font-family:var(--disp);font-weight:900;
+  font-size:15px;line-height:1.15;text-align:center;transform:rotate(-4deg);
+  background:color-mix(in srgb,var(--shu) 6%,transparent);
+}
+.btn-main{
+  min-height:56px;border-radius:4px;padding:10px 18px;width:100%;
+  background:var(--shu);color:#fff7ea;font-weight:900;font-size:19px;letter-spacing:.22em;text-indent:.22em;
+  box-shadow:0 4px 0 var(--shu-d),0 10px 18px rgba(120,30,10,.3);
+  transition:transform .1s var(--ease),box-shadow .1s var(--ease);
+}
+.btn-main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shu-d),0 4px 8px rgba(120,30,10,.3)}
+.btn-sub{
+  min-height:50px;border-radius:4px;padding:8px 14px;font-weight:700;font-size:15px;letter-spacing:.06em;
+  border:1.5px solid var(--ink);background:var(--card);color:var(--ink);
+  box-shadow:0 3px 0 var(--ink);transition:transform .1s var(--ease),box-shadow .1s var(--ease);
+}
+.btn-sub:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.toast{
+  position:absolute;left:50%;bottom:24dvh;translate:-50% 0;z-index:80;max-width:86%;
+  background:var(--ink);color:var(--paper);border-radius:3px;padding:9px 16px;
+  font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center;
+}
+.toast.on{opacity:1}
+
+/* ---------- タイトル画面 ---------- */
+.scr-title{padding-top:max(3.4dvh,env(safe-area-inset-top));padding-right:22px;padding-bottom:max(2.6dvh,env(safe-area-inset-bottom));padding-left:58px;gap:2dvh;overflow-y:auto}
+.tt-kicker{text-align:center;font-size:12px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:var(--shu)}
+.tt-logo{text-align:center;font-family:var(--disp);font-weight:900;line-height:1.22;letter-spacing:.05em}
+.tt-logo .l1{display:block;font-size:clamp(30px,9.4cqw,42px)}
+.tt-logo .l2{display:block;font-size:clamp(40px,12.6cqw,56px)}
+.tt-logo .l2 em{font-style:normal;color:var(--shu)}
+.tt-logo-wrap{container-type:inline-size}
+.tt-sub{text-align:center;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.85}
+.tt-sub b{color:var(--ink);border-bottom:2px solid var(--shu)}
+.tt-form{display:flex;flex-direction:column;gap:16px;margin-top:auto}
+.tt-field{display:flex;flex-direction:column;gap:7px}
+.tt-field>span{font-size:11.5px;font-weight:900;letter-spacing:.18em;color:var(--ink2)}
+.tt-field input{
+  height:52px;border-radius:3px;padding:0 14px;font-weight:700;font-size:17px;color:var(--ink);width:100%;
+  border:1.5px solid var(--line2);background:var(--card);outline:0;
+}
+.tt-field input::placeholder{color:var(--ink3);font-weight:500;font-size:13.5px}
+.tt-field input:focus{border-color:var(--shu);box-shadow:0 0 0 3px var(--shu-soft)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button,.chips button{
+  min-height:46px;border-radius:3px;font-weight:700;font-size:14.5px;color:var(--ink2);
+  border:1.5px solid var(--line2);background:var(--card);transition:transform .08s var(--ease);
+}
+.chips button{font-size:13px;min-height:42px}
+.seg button:active,.chips button:active{transform:scale(.97)}
+.seg button.on,.chips button.on{color:var(--shu);border-color:var(--shu);background:var(--shu-soft);box-shadow:inset 0 0 0 1px var(--shu);font-weight:900}
+.tt-note{font-size:11.5px;color:var(--ink3);text-align:center;line-height:1.7}
+
+/* ---------- スロット画面 ---------- */
+.scr-slot{padding-top:max(2dvh,env(safe-area-inset-top));padding-bottom:max(2.2dvh,calc(env(safe-area-inset-bottom) + 8px));gap:1.4dvh}
+.hud{padding:0 16px 0 12px}
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.year-main{font-family:var(--disp);font-weight:900;font-size:clamp(24px,7cqw,31px);line-height:1.15;letter-spacing:.03em}
+.year-main.pop{animation:yPop .4s var(--ease)}
+@keyframes yPop{0%{transform:translateY(45%);opacity:0}100%{transform:none;opacity:1}}
+.year-sub{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:2px}
+.hud-right{display:flex;align-items:center;gap:8px}
+.badge-route{
+  font-size:12px;font-weight:900;letter-spacing:.05em;padding:6px 10px 5px;border-radius:3px;white-space:nowrap;
+  border:2px solid var(--ai);color:var(--ai);background:var(--ai-soft);
+}
+.badge-route[data-r="yobi"]{border-color:var(--shu);color:var(--shu);background:var(--shu-soft)}
+.snd{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line2);background:var(--card);color:var(--ink2)}
+.snd .off{display:none}.snd.is-off .on{display:none}.snd.is-off .off{display:block}.snd.is-off{color:var(--ink3)}
+
+.rail{display:flex;gap:14px;margin-top:12px}
+.rail .grp{flex:1}
+.rail .lamps{display:flex;gap:3px}
+.rail .lamp{flex:1;height:8px;border-radius:1px;background:var(--line);position:relative}
+.rail .lamp.now{background:var(--ink);animation:lampNow 1s ease-in-out infinite}
+@keyframes lampNow{50%{opacity:.35}}
+.rail .lamp[data-t="0"],.rail .lamp[data-t="1"]{background:#a2987d}
+.rail .lamp[data-t="2"]{background:var(--ai)}
+.rail .lamp[data-t="3"]{background:var(--good)}
+.rail .lamp[data-t="4"]{background:#d07b1e}
+.rail .lamp[data-t="5"]{background:var(--shu);box-shadow:0 0 7px rgba(192,57,31,.7)}
+.rail .lamp[data-t="6"]{background:var(--shu);box-shadow:0 0 10px var(--shu);outline:1.5px solid var(--ink)}
+.rail .glabel{font-size:10.5px;font-weight:900;color:var(--ink3);letter-spacing:.22em;margin-top:5px}
+
+.cab{
+  margin:0 12px 0 10px;padding:12px 12px 14px;border-radius:3px;flex:1;min-height:0;display:flex;flex-direction:column;
+  background:var(--card);border:1.5px solid var(--ink);
+  box-shadow:4px 4px 0 rgba(28,26,21,.85);
+}
+.phone.zone .cab{border-color:var(--shu);box-shadow:4px 4px 0 var(--shu)}
+.marquee{
+  min-height:34px;display:flex;align-items:center;justify-content:center;text-align:center;
+  border-bottom:1px dashed var(--line2);margin-bottom:10px;padding:2px 6px 8px;
+}
+.marquee span{font-family:var(--disp);font-weight:700;font-size:14.5px;letter-spacing:.05em;line-height:1.45}
+.marquee[data-mode="up"] span{color:var(--shu)}
+.marquee[data-mode="info"] span{animation:mqIn .3s var(--ease)}
+@keyframes mqIn{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;flex:1;min-height:0}
+.reel{display:flex;flex-direction:column;min-width:0;min-height:0;gap:5px}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:0 1px}
+.rname{font-size:13px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.reel.good .rname{color:var(--shu)}
+.reel.good .rname::after{content:"得意";font-size:9px;font-weight:900;margin-left:4px;padding:1px 4px;border:1.5px solid var(--shu);border-radius:2px;color:var(--shu);vertical-align:2px}
+.pl-main{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.grade{font-family:var(--num);font-weight:700;font-size:24px;line-height:.9}
+.grade.pop{animation:gPop .55s cubic-bezier(.2,1.8,.3,1)}
+@keyframes gPop{0%{transform:scale(2.1)}100%{transform:none}}
+.val{font-family:var(--num);font-weight:600;font-size:17px;line-height:1;white-space:nowrap}
+.val small{font-size:10px;color:var(--ink3);font-family:var(--ui);font-weight:700;margin-left:1px}
+.win{
+  position:relative;flex:1;min-height:52px;border-radius:2px;overflow:hidden;display:grid;place-items:center;
+  background:
+    linear-gradient(90deg,rgba(140,125,85,.16) 1px,transparent 1px) 0 0/14px 100%,
+    linear-gradient(0deg,rgba(140,125,85,.16) 1px,transparent 1px) 0 0/100% 14px,
+    var(--paper);
+  border:1px solid var(--line2);
+}
+.win .sym{font-family:var(--num);font-weight:700;font-size:clamp(42px,13cqw,58px);line-height:1;color:var(--ink2)}
+.win .sym b{font-weight:700}
+.win.spinning .sym{filter:blur(2.5px);opacity:.65;animation:spinJit .09s linear infinite}
+@keyframes spinJit{25%{transform:translateY(-4px)}75%{transform:translateY(4px)}}
+.win.land .sym{animation:symPop .45s cubic-bezier(.2,1.8,.3,1)}
+@keyframes symPop{0%{transform:scale(.5)}45%{transform:scale(1.25)}100%{transform:none}}
+.win[data-t="2"]{border-color:var(--ai);box-shadow:inset 0 0 0 1px var(--ai)}
+.win[data-t="2"] .sym{color:var(--ai)}
+.win[data-t="3"]{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.win[data-t="3"] .sym{color:var(--good)}
+.win[data-t="4"]{border-color:#d07b1e;box-shadow:inset 0 0 0 1.5px #d07b1e,inset 0 0 18px rgba(208,123,30,.25)}
+.win[data-t="4"] .sym{color:#d07b1e}
+.win[data-t="5"],.win[data-t="6"]{border-color:var(--shu);background:var(--shu-soft);box-shadow:inset 0 0 0 1.5px var(--shu),inset 0 0 22px rgba(192,57,31,.28)}
+.win[data-t="5"] .sym,.win[data-t="6"] .sym{color:var(--shu)}
+.win[data-t="6"] .sym{font-family:var(--disp);font-weight:900}
+.gauge{height:4px;background:var(--line);margin:0 1px}
+.gauge i{display:block;height:100%;width:0;background:var(--ink2);transition:width .5s var(--ease)}
+.reel[data-t="5"] .gauge i,.reel[data-t="6"] .gauge i{background:var(--shu)}
+
+.console{padding:0 16px 0 12px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.total .k{font-size:10.5px;font-weight:900;color:var(--ink2);letter-spacing:.26em}
+.total-num{font-family:var(--num);font-weight:700;font-size:clamp(48px,15cqw,62px);line-height:.88;position:relative}
+.total-num.bump{animation:tBump .4s cubic-bezier(.2,1.8,.3,1)}
+@keyframes tBump{30%{transform:scale(1.1);color:var(--shu)}}
+.total-delta{position:absolute;left:2px;bottom:102%;font-size:.32em;font-style:normal;font-weight:700;color:var(--shu);white-space:nowrap;opacity:0}
+.total-delta.show{animation:dUp 1.4s ease-out both}
+@keyframes dUp{0%{opacity:0;transform:translateY(55%)}15%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0;transform:translateY(-35%)}}
+.total-rank{text-align:right;font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.55}
+.total-rank b{display:block;font-family:var(--num);font-size:clamp(24px,7.4cqw,31px);font-weight:700;color:var(--ink);line-height:1}
+.total-rank b small{font-family:var(--ui);font-size:11.5px;font-weight:700;margin-left:2px}
+.total-rank.up b{color:var(--shu)}
+
+/* 回すボタン: 朱の丸判 */
+.spin{
+  position:relative;width:clamp(100px,30cqw,124px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 30%,#d84f35,var(--shu) 55%,var(--shu-d));
+  border:3px solid #fff3e2;
+  box-shadow:0 5px 0 var(--shu-d),0 14px 22px rgba(120,30,10,.35),0 0 0 1.5px var(--shu-d);
+  color:#fff7ea;transition:transform .1s var(--ease),box-shadow .1s var(--ease);
+}
+.spin .sp-in{display:flex;flex-direction:column;align-items:center;gap:0;transform:rotate(-4deg)}
+.spin .sp-main{font-family:var(--disp);font-weight:900;font-size:34px;line-height:1.05;letter-spacing:.08em}
+.spin .sp-sub{font-size:10px;font-weight:900;letter-spacing:.3em;text-indent:.3em;opacity:.85}
+.spin:active,.spin.is-down{transform:translateY(4px);box-shadow:0 1px 0 var(--shu-d),0 5px 9px rgba(120,30,10,.35),0 0 0 1.5px var(--shu-d)}
+.spin.is-busy{filter:saturate(.45) brightness(.75);pointer-events:none}
+.phone.zone .spin{animation:zonePulse 1.6s ease-in-out infinite}
+@keyframes zonePulse{50%{box-shadow:0 5px 0 var(--shu-d),0 14px 22px rgba(120,30,10,.35),0 0 0 1.5px var(--shu-d),0 0 34px rgba(192,57,31,.75)}}
+
+/* ---------- 演出: 判子のカットイン ---------- */
+.ov{position:absolute;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.ov-stamp{
+  position:absolute;left:50%;top:34%;translate:-50% -50%;opacity:0;text-align:center;
+}
+.ov-stamp .st-box{
+  display:inline-block;border:5px solid var(--shu);border-radius:10px;padding:10px 26px 12px;
+  color:var(--shu);font-family:var(--disp);font-weight:900;font-size:clamp(38px,12cqw,54px);letter-spacing:.1em;
+  background:color-mix(in srgb,var(--paper) 82%,transparent);transform:rotate(-6deg);
+  box-shadow:0 10px 30px rgba(90,20,5,.3);
+}
+.ov-stamp small{display:block;margin-top:12px;font-family:var(--ui);font-size:13.5px;font-weight:900;letter-spacing:.14em;color:var(--ink);text-shadow:0 1px 0 var(--paper),0 0 12px var(--paper)}
+.ov-stamp.go{animation:stampIn 1.5s var(--ease) both}
+.ov-stamp.go.long{animation-duration:2.1s}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.6) rotate(4deg)}14%{opacity:1;transform:scale(.94) rotate(0)}20%{transform:scale(1.02)}26%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(1.06)}}
+.ov-flash{position:absolute;inset:0;background:var(--shu);opacity:0}
+.ov-flash.go{animation:fl .45s ease-out}
+@keyframes fl{0%{opacity:.28}100%{opacity:0}}
+
+/* ---------- 分かれ道(ルート選択) ---------- */
+.scr-fork{padding-top:max(2.6dvh,env(safe-area-inset-top));padding-right:18px;padding-bottom:max(2.4dvh,env(safe-area-inset-bottom));padding-left:54px;gap:14px;overflow-y:auto}
+.fork-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fork-stage{font-family:var(--disp);font-weight:900;font-size:clamp(22px,6.6cqw,28px);letter-spacing:.04em}
+.fork-ov{font-size:11.5px;font-weight:700;color:var(--ink2);text-align:right}
+.fork-ov b{font-family:var(--num);font-size:25px;font-weight:700;color:var(--ink);margin-left:3px}
+.fork-lead{
+  border:1.5px solid var(--ink);background:var(--card);padding:14px 16px;box-shadow:4px 4px 0 rgba(28,26,21,.85);
+}
+.fork-lead .fk-k{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.14em;color:#fff7ea;background:var(--shu);padding:3px 9px 2px;border-radius:2px;margin-bottom:8px}
+.fork-lead h2{font-family:var(--disp);font-weight:900;font-size:clamp(21px,6.4cqw,27px);line-height:1.35;margin-bottom:6px}
+.fork-lead p{font-size:13px;font-weight:500;line-height:1.75;color:var(--ink2)}
+.fork-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.fcard{
+  position:relative;text-align:left;border-radius:3px;padding:16px 13px 14px;display:flex;flex-direction:column;gap:7px;
+  background:var(--card);border:1.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);
+  transition:transform .18s var(--ease),opacity .3s,filter .3s,box-shadow .18s;
+}
+.fcard:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.fcard .fc-tag{font-size:10.5px;font-weight:900;letter-spacing:.16em}
+.fcard-yobi .fc-tag{color:var(--shu)}
+.fcard-law .fc-tag{color:var(--ai)}
+.fcard h3{font-family:var(--disp);font-weight:900;font-size:clamp(19px,5.8cqw,24px);line-height:1.3}
+.fcard p{font-size:12px;font-weight:500;line-height:1.7;color:var(--ink2);flex:1}
+.fcard-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:7px;border-top:1px dashed var(--line2)}
+.fcard-row em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--ink3);letter-spacing:.08em}
+.pips{display:flex;gap:3px}
+.pips i{width:11px;height:11px;border-radius:1px;background:var(--line)}
+.pips i.on-a{background:var(--ai)} .pips i.on-s{background:var(--shu)} .pips i.on-g{background:var(--good)}
+.fcard-stamp{
+  position:absolute;right:10px;top:10px;font-family:var(--disp);font-weight:900;font-size:19px;color:var(--shu);
+  border:3px solid var(--shu);border-radius:5px;padding:0 8px;transform:rotate(9deg) scale(2.2);opacity:0;background:color-mix(in srgb,var(--paper) 80%,transparent);
+}
+.fcard.picked{border-color:var(--shu);box-shadow:0 5px 0 var(--shu-d),0 0 0 1px var(--shu)}
+.fcard.picked .fcard-stamp{opacity:1;transform:rotate(9deg) scale(1);transition:transform .25s cubic-bezier(.2,1.6,.3,1),opacity .1s}
+.fcard.lost{opacity:.3;filter:grayscale(1);transform:scale(.96)}
+.fork-foot{text-align:center;font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.1em}
+
+/* ---------- 結果: 合格証書 ---------- */
+.scr-result{padding-left:36px}
+.res-scroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(2.2dvh,env(safe-area-inset-top)) 16px max(3dvh,env(safe-area-inset-bottom)) 20px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.res-scroll::-webkit-scrollbar{display:none}
+.cert{
+  position:relative;border:2px solid var(--ink);background:var(--card);padding:20px 18px 16px;
+  box-shadow:5px 5px 0 rgba(28,26,21,.85);
+}
+.cert::before{content:"";position:absolute;inset:5px;border:1px solid var(--line2);pointer-events:none}
+.cert[data-tier="ur"],.cert[data-tier="ssr"]{border-color:var(--shu);box-shadow:5px 5px 0 var(--shu-d)}
+.cert-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.cert-logo{font-family:var(--disp);font-weight:900;font-size:12px;letter-spacing:.3em;color:var(--ink2)}
+.cert-verdict{
+  font-family:var(--disp);font-weight:900;font-size:27px;color:var(--shu);border:4px solid var(--shu);border-radius:7px;
+  padding:2px 13px;transform:rotate(6deg);line-height:1.25;background:color-mix(in srgb,var(--shu) 5%,transparent);
+}
+.cert-verdict.fail{color:var(--ink3);border-color:var(--ink3)}
+.cert-title{font-family:var(--disp);font-weight:900;font-size:clamp(27px,8.6cqw,37px);line-height:1.3;letter-spacing:.03em;margin-top:12px;position:relative}
+.cert-name{font-size:13px;font-weight:700;margin-top:5px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;position:relative}
+.cert-name .tag{font-size:11px;font-weight:900;color:var(--ai);border:1.5px solid var(--ai);padding:1px 7px;border-radius:2px}
+.cert-name .tag.shu{color:var(--shu);border-color:var(--shu)}
+.cert-score{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);position:relative}
+.cs{padding:8px 4px 6px 2px}
+.cs+.cs{border-left:1px solid var(--line2);padding-left:14px}
+.cs span{font-size:10.5px;font-weight:900;color:var(--ink2);letter-spacing:.14em}
+.cs b{display:block;font-family:var(--num);font-weight:700;font-size:clamp(42px,13cqw,54px);line-height:.95}
+.cs b small{font-family:var(--ui);font-size:.28em;font-weight:900;margin-left:3px}
+.cert-mid{display:grid;grid-template-columns:38% 1fr;gap:14px;align-items:center;margin-top:14px;position:relative}
+.radar{width:100%;display:block;overflow:visible}
+.radar .web{fill:none;stroke:var(--line2);stroke-width:1}
+.radar .spoke{stroke:var(--line);stroke-width:1}
+.radar .shape{fill:var(--shu);fill-opacity:.28;stroke:var(--shu);stroke-width:2;stroke-linejoin:round;transform-origin:100px 100px}
+.scr-result.is-in .radar .shape{animation:rIn .8s .5s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes rIn{from{transform:scale(0)}to{transform:none}}
+.abil{list-style:none;display:grid;gap:6px}
+.abil li{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:6px;border-bottom:1px dashed var(--line2);padding-bottom:3px}
+.abil span{font-size:12px;font-weight:900;white-space:nowrap}
+.abil b{font-family:var(--num);font-weight:700;font-size:21px;line-height:1}
+.abil i{font-style:normal;font-family:var(--num);font-weight:600;font-size:16px;min-width:1.6em;text-align:right}
+.abil i small{font-family:var(--ui);font-size:9px;color:var(--ink3);font-weight:700}
+.cert-career{margin-top:14px;border-top:1px solid var(--line2);padding-top:10px;position:relative}
+.cert-career span{font-size:10.5px;font-weight:900;letter-spacing:.18em;color:var(--shu)}
+.cert-career p{font-family:var(--disp);font-weight:700;font-size:16.5px;line-height:1.6;margin-top:3px}
+.cert-hist{list-style:none;margin-top:12px;display:grid;gap:4px;position:relative}
+.cert-hist li{display:grid;grid-template-columns:4.6em 1fr auto;gap:8px;align-items:baseline;font-size:12px;font-weight:500;color:var(--ink2)}
+.cert-hist li em{font-style:normal;font-weight:900;color:var(--ink);font-size:11.5px;white-space:nowrap}
+.cert-hist li u{text-decoration:none;font-weight:900;color:var(--shu);font-size:11px;white-space:nowrap}
+.res-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.res-note{font-size:11px;color:var(--ink3);text-align:center;line-height:1.7}
+
+/* ---------- ラッシュ ---------- */
+.badge-rush{
+  font-size:12px;font-weight:900;letter-spacing:.05em;padding:6px 10px 5px;border-radius:3px;white-space:nowrap;
+  border:2px solid var(--shu);color:var(--shu);background:var(--shu-soft);
+  animation:rushBadge 1s ease-in-out infinite;
+}
+.badge-rush b{font-family:var(--num);font-size:16px;margin:0 1px}
+@keyframes rushBadge{50%{box-shadow:0 0 12px rgba(192,57,31,.55)}}
+.phone.rush .cab{border-color:var(--shu);box-shadow:4px 4px 0 var(--shu)}
+.phone.rush .spin{animation:rushPulse 1s ease-in-out infinite}
+@keyframes rushPulse{50%{box-shadow:0 5px 0 var(--shu-d),0 14px 22px rgba(120,30,10,.35),0 0 0 1.5px var(--shu-d),0 0 30px rgba(192,57,31,.85)}}
+
+/* ---------- 選択科目リール ---------- */
+.reel.sel{grid-column:span 2}
+.reel.sel .win{min-height:38px}
+.reel.sel .rname::after{content:"選択";font-size:9px;font-weight:900;margin-left:4px;padding:1px 4px;border:1.5px solid var(--ai);border-radius:2px;color:var(--ai);vertical-align:2px}
+.win .sym.wide{font-size:clamp(28px,8.6cqw,38px);letter-spacing:.04em}
+
+/* ---------- 合否開示(合格発表) ---------- */
+.reveal{
+  position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  padding:24px 24px 24px 60px;text-align:center;
+  background:
+    linear-gradient(90deg,transparent 0 34px,var(--shu) 34px 36px,transparent 36px),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(140,125,85,.13) 27px 28px),
+    var(--paper);
+}
+.rv-k{font-size:12px;font-weight:900;letter-spacing:.32em;text-indent:.32em;color:var(--ink2)}
+.rv-stamp{
+  font-family:var(--disp);font-weight:900;font-size:clamp(54px,16.5cqw,74px);line-height:1.2;
+  color:var(--shu);border:6px solid var(--shu);border-radius:12px;padding:4px 30px 8px;
+  background:color-mix(in srgb,var(--shu) 6%,transparent);
+  animation:rvIn .55s var(--ease) both;
+}
+.rv-stamp.fail{color:var(--ink3);border-color:var(--ink3);background:none}
+@keyframes rvIn{0%{transform:scale(2.4) rotate(3deg);opacity:0}55%{opacity:1}70%{transform:scale(.94) rotate(-5deg)}100%{transform:scale(1) rotate(-5deg)}}
+.rv-detail{font-family:var(--disp);font-weight:700;font-size:18.5px;line-height:1.65}
+.rv-sub{font-size:13px;font-weight:700;color:var(--ink2);line-height:1.85}
+.reveal .btn-main{width:min(100%,320px)}
+
+/* ---------- 結果サマリー ---------- */
+.cert-summary{
+  margin-top:12px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
+  padding:8px 4px;font-weight:900;font-size:14.5px;text-align:center;letter-spacing:.03em;position:relative;line-height:1.6;
+}
+.cert-summary.pass{color:var(--shu);border-color:var(--shu)}
+.abil-warn{font-style:normal;font-size:9.5px;font-weight:900;color:var(--shu);border:1.5px solid var(--shu);border-radius:2px;padding:0 3px;margin-left:4px;vertical-align:2px}
+.ov-stamp .st-box.fail{border-color:var(--ink3);color:var(--ink3)}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="phone">
+
+  <!-- ===== タイトル ===== -->
+  <section class="scr scr-title is-on" id="scrTitle">
+    <div>
+      <p class="tt-kicker">回すのはスロット、書くのは答案</p>
+      <div class="tt-logo-wrap"><h1 class="tt-logo">
+        <span class="l1">司法試験</span>
+        <span class="l2">人生<em>スロット</em></span>
+      </h1></div>
+      <p class="tt-sub">大学1年から司法修習まで、<b>全12回</b>。<br>6科目のリールを回して法曹人生を決める。<br>合格できるのは、ほんの一握り。</p>
+    </div>
+    <div class="tt-form">
+      <label class="tt-field"><span>受験生の名前</span>
+        <input id="inName" type="text" maxlength="10" placeholder="未入力なら「受験生」" autocomplete="off">
+      </label>
+      <div class="tt-field"><span>志望</span>
+        <div class="seg" id="segAim">
+          <button type="button" data-v="弁護士" class="on">弁護士</button>
+          <button type="button" data-v="検察官">検察官</button>
+          <button type="button" data-v="裁判官">裁判官</button>
+        </div>
+      </div>
+      <div class="tt-field"><span>勉強スタイル</span>
+        <div class="seg" id="segStyle">
+          <button type="button" data-v="予備校" class="on">予備校</button>
+          <button type="button" data-v="独学">独学</button>
+          <button type="button" data-v="通信講座">通信講座</button>
+        </div>
+      </div>
+      <div class="tt-field"><span>選択科目</span>
+        <div class="chips" id="chipsSel">
+          <button type="button" data-v="経済法" class="on">経済法</button>
+          <button type="button" data-v="労働法">労働法</button>
+          <button type="button" data-v="知的財産法">知財法</button>
+          <button type="button" data-v="租税法">租税法</button>
+        </div>
+      </div>
+      <button type="button" class="btn-main" id="btnStart">受験生活をはじめる</button>
+      <button type="button" class="btn-sub" id="btnShareTitle">Xでシェア</button>
+      <p class="tt-note">憲法・民法・刑法・商法・行政法・民事訴訟法・刑事訴訟法＋選択科目の8科目が育ちます。<br>途中で予備試験ルートかロースクールルートかを選ぶ分かれ道あり。</p>
+    </div>
+  </section>
+
+  <!-- ===== スロット ===== -->
+  <section class="scr scr-slot" id="scrSlot">
+    <div class="hud">
+      <div class="hud-top">
+        <div>
+          <div class="year-main" id="yearMain">大学1年</div>
+          <div class="year-sub" id="yearSub">法学部に入学</div>
+        </div>
+        <div class="hud-right">
+          <span class="badge-rush" id="badgeRush" hidden>ラッシュ 残り<b id="rushCount">3</b>回</span>
+          <span class="badge-route" id="badgeRoute" hidden>予備試験ルート</span>
+          <button type="button" class="snd" id="btnSnd" aria-label="音のオン・オフ">
+            <svg class="on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+            <svg class="off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="rail" id="rail">
+        <div class="grp"><div class="lamps" data-grp="0"></div><div class="glabel">基礎期</div></div>
+        <div class="grp"><div class="lamps" data-grp="1"></div><div class="glabel">受験期</div></div>
+        <div class="grp"><div class="lamps" data-grp="2"></div><div class="glabel">決戦期</div></div>
+      </div>
+    </div>
+
+    <div class="cab" id="cab">
+      <div class="marquee" id="marquee"><span>ボタンを押して最初の1年を回そう</span></div>
+      <div class="reels" id="reels"></div>
+    </div>
+
+    <div class="console">
+      <div class="total">
+        <span class="k">総合力</span>
+        <div class="total-num"><span id="totalNum">0</span><em class="total-delta" id="totalDelta"></em></div>
+      </div>
+      <button type="button" class="spin" id="btnSpin" aria-label="スロットを回す">
+        <span class="sp-in"><span class="sp-main">回す</span><span class="sp-sub">SPIN</span></span>
+      </button>
+      <div class="total-rank" id="rankBox">推定順位<b>―<small>位</small></b>法曹志望 9,000人中</div>
+    </div>
+  </section>
+
+  <!-- ===== 分かれ道 ===== -->
+  <section class="scr scr-fork" id="scrFork">
+    <div class="fork-head">
+      <div class="fork-stage">運命の分かれ道</div>
+      <div class="fork-ov">現在の総合力<b id="forkTotal">0</b></div>
+    </div>
+    <div class="fork-lead">
+      <span class="fk-k">進路選択</span>
+      <h2>予備試験か、<br>ロースクールか。</h2>
+      <p>司法試験の受験資格を取る道は2つ。どちらを選んでも本番は同じ。ただし、伸び方とブレ幅がまるで違う。</p>
+    </div>
+    <div class="fork-cards">
+      <button type="button" class="fcard fcard-yobi" id="cardYobi">
+        <span class="fc-tag">最短ルート</span>
+        <h3>予備試験<br>ルート</h3>
+        <p>在学・独学のまま予備試験を突破する最短コース。短答→論文→口述の三段階を抜けないと司法試験は受けられない。当たれば大きいが、1科目の不調が命取りになる。</p>
+        <div class="fcard-row"><em>伸び幅</em><span class="pips"><i class="on-s"></i><i class="on-s"></i><i class="on-s"></i><i class="on-s"></i><i class="on-s"></i></span></div>
+        <div class="fcard-row"><em>安定度</em><span class="pips"><i class="on-s"></i><i class="on-s"></i><i></i><i></i><i></i></span></div>
+        <span class="fcard-stamp">選択</span>
+      </button>
+      <button type="button" class="fcard fcard-law" id="cardLaw">
+        <span class="fc-tag">王道路線</span>
+        <h3>ロースクール<br>ルート</h3>
+        <p>法科大学院で2〜3年、体系的に学ぶ王道コース。時間はかかるが全科目が底上げされ、大きな崩れが起きにくい。</p>
+        <div class="fcard-row"><em>伸び幅</em><span class="pips"><i class="on-a"></i><i class="on-a"></i><i class="on-a"></i><i></i><i></i></span></div>
+        <div class="fcard-row"><em>安定度</em><span class="pips"><i class="on-a"></i><i class="on-a"></i><i class="on-a"></i><i class="on-a"></i><i class="on-a"></i></span></div>
+        <span class="fcard-stamp">選択</span>
+      </button>
+    </div>
+    <p class="fork-foot">― 選んだ道で、残り7回が決まる ―</p>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section class="scr scr-result" id="scrResult">
+    <div class="res-scroll">
+      <div class="cert" id="cert">
+        <div class="cert-top">
+          <span class="cert-logo">司法試験 人生スロット</span>
+          <span class="cert-verdict" id="certVerdict">合格</span>
+        </div>
+        <h2 class="cert-title" id="certTitle">―</h2>
+        <div class="cert-name" id="certName"></div>
+        <div class="cert-summary" id="certSummary"></div>
+        <div class="cert-score">
+          <div class="cs"><span>総合力</span><b id="certTotal">0</b></div>
+          <div class="cs"><span>推定順位</span><b><em id="certRank" style="font-style:normal">―</em><small>位 / 9,000人</small></b></div>
+        </div>
+        <div class="cert-mid">
+          <svg class="radar" id="radar" viewBox="0 0 200 200" role="img" aria-label="科目別レーダーチャート"></svg>
+          <ul class="abil" id="abilList"></ul>
+        </div>
+        <div class="cert-career"><span>その後の進路</span><p id="certCareer">―</p></div>
+        <ul class="cert-hist" id="certHist"></ul>
+      </div>
+      <button type="button" class="btn-main" id="btnAgain">もう1回 回す</button>
+      <button type="button" class="btn-sub" id="btnShare">Xで結果をシェア</button>
+      <div class="res-actions">
+        <button type="button" class="btn-sub" id="btnCopy">結果をコピー</button>
+        <button type="button" class="btn-sub" id="btnTop">タイトルへ戻る</button>
+      </div>
+      <p class="res-note">順位と合否はこのスロット独自の換算です。実際の合格は、回す手ではなく書く手で決まります。</p>
+    </div>
+  </section>
+
+  <div class="ov">
+    <div class="ov-flash" id="ovFlash"></div>
+    <div class="ov-stamp" id="ovStamp"><span class="st-box" id="ovStampText">覚醒</span><small id="ovStampSub"></small></div>
+  </div>
+  <div class="reveal" id="reveal" hidden>
+    <p class="rv-k" id="rvKicker">司法試験 合格発表</p>
+    <div class="rv-stamp" id="rvStamp">合格</div>
+    <p class="rv-detail" id="rvDetail"></p>
+    <p class="rv-sub" id="rvSub"></p>
+    <button type="button" class="btn-main" id="btnRevealNext">司法修習へ進む</button>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var phone=$("phone");
+
+/* ===== データ ===== */
+var SUBJECTS=[
+{id:"kenpo", name:"憲法", sym:"憲"},
+{id:"minpo", name:"民法", sym:"民"},
+{id:"keiho", name:"刑法", sym:"刑"},
+{id:"shouho", name:"商法", sym:"商"},
+{id:"gyosei", name:"行政法", sym:"行"},
+{id:"minsosho", name:"民事訴訟法", sym:"民訴"},
+{id:"keisosho", name:"刑事訴訟法", sym:"刑訴"}
+];
+var STAGES_PRE=[
+{y:"大学1年", t:"法学部に入学"},
+{y:"大学2年", t:"講義とサークルとバイト"},
+{y:"大学3年", t:"受験を本気で決意する"},
+{y:"大学4年", t:"短答演習が始まる"},
+{y:"受験1年目", t:"起案の筋肉をつける"}
+];
+var STAGES_YOBI=[
+{y:"予備試験", t:"短答式試験 本番"},
+{y:"予備試験", t:"論文式試験 本番"},
+{y:"予備試験", t:"口述試験・合格発表"},
+{y:"司法試験", t:"短答式試験 本番"},
+{y:"司法試験", t:"論文式試験 本番"},
+{y:"司法試験", t:"合格発表"},
+{y:"司法修習", t:"二回試験・法曹資格"}
+];
+var STAGES_LAW=[
+{y:"ロースクール", t:"入試突破・1年次"},
+{y:"ロースクール", t:"2年次・実務基礎"},
+{y:"ロースクール", t:"3年次・在学中受験へ"},
+{y:"司法試験", t:"短答式試験 本番"},
+{y:"司法試験", t:"論文式試験 本番"},
+{y:"司法試験", t:"合格発表"},
+{y:"司法修習", t:"二回試験・法曹資格"}
+];
+var FLAVOR={
+low:["手が止まる。条文を読み返す","眠気と戦う一日だった","周りの進度に焦る","答案が白紙に近かった","バイトで頭が回らない"],
+mid:["{s}の論点がひとつ腑に落ちた","{s}の短答を1周回した","要点ノートの{s}を読み込んだ","{s}の起案、時間内に書き切れた","間違えた{s}の問題をカード化した"],
+high:["{s}の重要判例が頭に焼きついた","{s}の模試で手応えあり","{s}、規範からあてはめまで一気に書けた","民法94条2項のように、{s}の型が決まった"],
+top:["{s}で覚醒。判旨がそのまま降りてきた","{s}の答案、添削で絶賛された","{s}はもう得点源。誰にも負けない"]
+};
+var TIER_W=[0.46,0.30,0.14,0.06,0.025,0.010,0.005];
+var TIER_D=[[-4,0],[0,2],[2,4],[5,7],[8,11],[12,16],[18,23]];
+var GRADES=[[90,"S"],[75,"A"],[60,"B"],[45,"C"],[30,"D"],[0,"E"]];
+var SPIN_SYMS=["E","D","C","B","A","S"];
+var SEL_SYM={"経済法":"経","労働法":"労","知的財産法":"知","租税法":"租"};
+var STUDY_TYPES=[
+{id:"tanto", label:"短答演習", start:"肢別問題を黙々と回している…"},
+{id:"ronbun", label:"論文・起案", start:"答案構成を練り、起案している…"},
+{id:"kogi", label:"講義インプット", start:"講義と要点ノートで頭を整理…"}
+];
+function pickStudy(){
+var r=Math.random();
+return r<0.35?STUDY_TYPES[0]:(r<0.75?STUDY_TYPES[1]:STUDY_TYPES[2]);
+}
+function allSubjects(){
+var list=SUBJECTS.slice();
+var selName=S?S.sel:"経済法";
+list.push({id:"sentaku", name:selName, sym:SEL_SYM[selName]||"選", sel:true});
+return list;
+}
+
+/* ===== 状態 ===== */
+var S=null;
+function newState(){
+var st={
+name:"", aim:"弁護士", style:"予備校", sel:"経済法",
+turn:0, route:null, total:0, history:[], busy:false, zone:false,
+rush:0, failStage:null, lockedPass:null, lockMinId:null, lockMinVal:0, lockTotal:0, study:null,
+vals:{}, goodIdx:Math.floor(Math.random()*7)
+};
+SUBJECTS.forEach(function(sb,i){
+var v=15+Math.floor(Math.random()*9); /* 15-23 */
+if(i===st.goodIdx)v+=8;
+if(st.aim==="弁護士"&&sb.id==="minsosho")v+=3;
+if(st.aim==="検察官"&&sb.id==="keiho")v+=3;
+if(st.aim==="裁判官"&&sb.id==="minpo")v+=3;
+st.vals[sb.id]=v;
+});
+st.vals["sentaku"]=17+Math.floor(Math.random()*9); /* 選択科目 17-25 */
+return st;
+}
+function stages(){
+var post=(S.route==="law"? STAGES_LAW: STAGES_YOBI).slice();
+var failIdx={"yobi-tanto":5,"yobi-ronbun":6,"yobi-koujutsu":7}[S.failStage||""];
+if(failIdx!==undefined){
+var retry=[
+{y:"受験生", t:"再挑戦へ・基礎を固め直す"},
+{y:"受験生", t:"再挑戦へ・演習を積む"},
+{y:"予備試験", t:"短答式試験 再挑戦"},
+{y:"予備試験", t:"論文式試験 再挑戦"},
+{y:"予備試験", t:"口述試験・合格発表 再挑戦"}
+];
+for(var i=failIdx+1;i<=10;i++){ post[i-5]=retry[Math.min(i-failIdx-1,retry.length-1)];}
+}
+if(S.failStage)post[5]={y:"結果発表", t:"ここまでの結果が出る"};
+if(S.lockedPass===false)post[6]={y:"浪人の1年", t:"弱点を潰してもう一度挑む"};
+return STAGES_PRE.concat(post);
+}
+function gradeOf(v){ for(var i=0;i<GRADES.length;i++){ if(v>=GRADES[i][0])return GRADES[i][1];} return "E";}
+function rankOf(total){ var r=Math.round(9000*Math.exp(-(total-120)/80)); return Math.max(1,Math.min(9000,r));}
+function totalOf(){ var t=0; allSubjects().forEach(function(sb){t+=S.vals[sb.id]}); return t;}
+function gateStats(){
+var total=0,min=999,max=0,minId=null;
+allSubjects().forEach(function(sb){
+var v=S.vals[sb.id]; total+=v;
+if(v<min){min=v;minId=sb.id;}
+if(v>max)max=v;
+});
+return {total:total,min:min,max:max,minId:minId};
+}
+function updateRushUI(){
+var on=!!(S&&S.rush>0);
+$("badgeRush").hidden=!on;
+if(on)$("rushCount").textContent=S.rush;
+phone.classList.toggle("rush",on);
+var sub=document.querySelector("#btnSpin .sp-sub");
+if(sub)sub.textContent=on?"RUSH":"SPIN";
+}
+function showStamp(text, sub, isFail){
+var st=$("ovStamp"), box=$("ovStampText");
+box.textContent=text;
+box.classList.toggle("fail",!!isFail);
+$("ovStampSub").textContent=sub||"";
+st.classList.remove("go","long"); void st.offsetWidth; st.classList.add("go","long");
+var f=$("ovFlash"); f.classList.remove("go"); void f.offsetWidth; if(!isFail)f.classList.add("go");
+sndStamp();
+}
+function rand(a,b){ return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)];}
+function rollTier(){
+var r=Math.random(), acc=0;
+if(S.style==="独学"){ /* ブレ幅拡大: 両端を厚く */
+var w=[0.50,0.26,0.12,0.06,0.03,0.018,0.012];
+for(var j=0;j<7;j++){ acc+=w[j]; if(r<acc)return j;} return 1;
+}
+for(var i=0;i<7;i++){ acc+=TIER_W[i]; if(r<acc)return i;} return 1;
+}
+
+/* ===== 音(WebAudio合成) ===== */
+var AC=null, muted=false;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} if(AC&&AC.state==="suspended")AC.resume(); return AC;}
+function tone(f,t0,d,type,g){
+if(muted)return; var c=ac(); if(!c)return;
+var o=c.createOscillator(), gn=c.createGain();
+o.type=type||"sine"; o.frequency.value=f;
+gn.gain.setValueAtTime(g||0.05,c.currentTime+t0);
+gn.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+d);
+o.connect(gn); gn.connect(c.destination); o.start(c.currentTime+t0); o.stop(c.currentTime+t0+d+0.02);
+}
+function sndTick(){ tone(880,0,0.05,"square",0.02);}
+function sndLand(t){ if(t>=5){ tone(523,0,0.14,"sine",0.07); tone(784,0.07,0.2,"sine",0.07);} else if(t>=3){ tone(660,0,0.1,"sine",0.05);} else { tone(440,0,0.07,"sine",0.035);}}
+function sndStamp(){ tone(140,0,0.16,"sine",0.16); tone(90,0.02,0.2,"sine",0.12);}
+function sndFanfare(){ [523,659,784,1047].forEach(function(f,i){ tone(f,i*0.11,0.3,"triangle",0.06);});}
+
+/* ===== 画面遷移 ===== */
+function show(id){
+["scrTitle","scrSlot","scrFork","scrResult"].forEach(function(x){
+var el=$(x); var on=x===id;
+el.classList.toggle("is-on",on); el.classList.remove("is-in");
+if(on){ void el.offsetWidth; el.classList.add("is-in");}
+});
+}
+var toastTimer=null;
+function toast(msg){
+var t=$("toast"); t.textContent=msg; t.classList.add("on");
+clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("on");},2200);
+}
+function marquee(text,mode){
+var m=$("marquee"); m.dataset.mode=mode||"info";
+m.innerHTML=""; var s=document.createElement("span"); s.textContent=text; m.appendChild(s);
+}
+
+/* ===== リール構築 ===== */
+var reelEls={};
+function buildReels(){
+var wrap=$("reels"); wrap.innerHTML=""; reelEls={};
+allSubjects().forEach(function(sb,i){
+var d=document.createElement("div"); d.className="reel"+(i===S.goodIdx?" good":"")+(sb.sel?" sel":""); d.dataset.t="";
+d.innerHTML=
+'<div class="rhead"><span class="rname">'+sb.name+'</span>'+
+'<span class="pl-main"><span class="grade" data-g></span><span class="val"><span data-v></span><small>点</small></span></span></div>'+
+'<div class="win"><span class="sym'+(sb.sym.length>1?" wide":"")+'"><b data-s>'+sb.sym+'</b></span><span class="win-ring"></span></div>'+
+'<div class="gauge"><i></i></div>';
+wrap.appendChild(d);
+reelEls[sb.id]={root:d, win:d.querySelector(".win"), sym:d.querySelector("[data-s]"), grade:d.querySelector("[data-g]"), val:d.querySelector("[data-v]"), gauge:d.querySelector(".gauge i")};
+paintReel(sb.id,false);
+});
+}
+function paintReel(id,popIt){
+var e=reelEls[id], v=S.vals[id];
+e.val.textContent=v;
+e.grade.textContent=gradeOf(v);
+if(popIt){ e.grade.classList.remove("pop"); void e.grade.offsetWidth; e.grade.classList.add("pop");}
+e.gauge.style.width=Math.min(100,v)+"%";
+}
+function buildRail(){
+document.querySelectorAll("#rail .lamps").forEach(function(g){ g.innerHTML="";});
+for(var i=0;i<12;i++){
+var grp=i<4?0:(i<8?1:2);
+var lamp=document.createElement("span"); lamp.className="lamp"; lamp.id="lamp"+i;
+document.querySelector('#rail .lamps[data-grp="'+grp+'"]').appendChild(lamp);
+}
+markLamp();
+}
+function markLamp(){
+for(var i=0;i<12;i++){ var l=$("lamp"+i); if(l)l.classList.toggle("now",i===S.turn);}
+}
+function setStageHead(){
+var st=stages()[S.turn];
+var ym=$("yearMain"); ym.textContent=st.y; ym.classList.remove("pop"); void ym.offsetWidth; ym.classList.add("pop");
+$("yearSub").textContent=st.t+" ― "+(S.turn+1)+" / 12回目";
+}
+function setTotal(animateFrom){
+var target=totalOf(), el=$("totalNum");
+if(animateFrom===undefined||animateFrom===target){ el.textContent=target;}
+else{
+var start=animateFrom, t0=performance.now();
+(function step(now){
+var p=Math.min(1,(now-t0)/550), e=1-Math.pow(1-p,3);
+el.textContent=Math.round(start+(target-start)*e);
+if(p<1)requestAnimationFrame(step);
+})(t0);
+}
+S.total=target;
+var r=rankOf(target);
+$("rankBox").innerHTML="推定順位<b>"+r.toLocaleString()+"<small>位</small></b>法曹志望 9,000人中";
+$("rankBox").classList.toggle("up",target>=390);
+if(!S.zone&&target>=330){ S.zone=true; phone.classList.add("zone"); marquee("合格ゾーン突入 ― このまま押し切れ","up");}
+}
+
+/* ===== スピン ===== */
+function spin(){
+if(!S||S.busy||S.turn>=12||S.turn===10)return; /* 10ターン目は合格発表(開示)専用 */
+S.busy=true;
+var btn=$("btnSpin"); btn.classList.add("is-busy"); btn.classList.add("is-down");
+setTimeout(function(){ btn.classList.remove("is-down");},130);
+var stage=stages()[S.turn];
+var mult=1+S.turn*0.045;
+var inRush=S.rush>0;
+var study=pickStudy(); S.study=study;
+var subs=allSubjects();
+var weakId=subs[0].id;
+subs.forEach(function(sb){ if(S.vals[sb.id]<S.vals[weakId])weakId=sb.id;});
+var results={};
+subs.forEach(function(sb){
+var tier=rollTier();
+if(inRush)tier=Math.max(tier,1); /* ラッシュ中: ティア下限保証 */
+var d=rand(TIER_D[tier][0],TIER_D[tier][1]);
+if(S.style==="予備校"){ if(tier>=1)d+=1; if(tier>=4)d+=2;}
+if(S.style==="通信講座"&&tier>=1&&tier<=3)d+=1;
+if(S.route==="law"){ if(d<1)d=1; if(tier>=4)d=Math.max(6,d-8);}
+if(S.route==="yobi"){ if(tier>=4)d+=6; if(d<-1)d=-1;}
+if(inRush)d=d*1.4; /* ラッシュ中: 増分倍率アップ */
+d=Math.round(d*mult);
+results[sb.id]={tier:tier, raw:d, before:S.vals[sb.id]};
+});
+/* 復習補正(最弱科目+1)と勉強タイプ補正 */
+if(results[weakId])results[weakId].raw+=1;
+subs.forEach(function(sb,i){
+var r=results[sb.id];
+if(study.id==="tanto")r.raw+=1; /* 短答演習: 全科目を幅広く底上げ */
+if(study.id==="kogi"){ if(r.raw<0)r.raw=0; if(sb.id===weakId)r.raw+=3;} /* 講義: マイナスを消し弱点を補強 */
+if(study.id==="ronbun"&&i===S.goodIdx)r.raw+=4; /* 論文・起案: 得意科目が大きく伸びる */
+});
+/* 最終スピン: 確定した合否と矛盾しないよう増分を留める */
+var lockGainLeft=(S.turn===11&&S.lockedPass===false&&S.failStage==="final"&&S.lockMinVal>=40)?(389-S.lockTotal):null;
+subs.forEach(function(sb){
+var r=results[sb.id];
+var after=Math.max(5,Math.min(99,r.before+r.raw));
+if(S.turn===11&&S.lockedPass===true)after=Math.max(after,r.before);
+if(S.turn===11&&S.lockedPass===false&&S.failStage==="final"){
+if(S.lockMinVal<40&&sb.id===S.lockMinId)after=Math.min(after,39);
+else if(lockGainLeft!==null){
+var dl=after-r.before;
+if(dl>0){ if(dl>lockGainLeft){after=r.before+Math.max(0,lockGainLeft); dl=after-r.before;} lockGainLeft-=dl;}
+}
+}
+r.delta=after-r.before;
+});
+var prevTotal=totalOf();
+/* 回転 */
+var timers={};
+allSubjects().forEach(function(sb,i){
+var e=reelEls[sb.id];
+e.win.classList.add("spinning"); e.win.classList.remove("land"); e.win.dataset.t="";
+e.root.dataset.t="";
+timers[sb.id]=setInterval(function(){
+e.sym.textContent=pick(SPIN_SYMS);
+if(i===0)sndTick();
+},70);
+});
+marquee((inRush?"ラッシュ中 ― ":"")+study.start,"info");
+/* 順次停止 */
+allSubjects().forEach(function(sb,i){
+setTimeout(function(){
+clearInterval(timers[sb.id]);
+var e=reelEls[sb.id], r=results[sb.id];
+S.vals[sb.id]=Math.max(5,Math.min(99,r.before+r.delta));
+e.sym.innerHTML=""; var b=document.createElement("b"); b.textContent=(r.tier===6?"神":gradeOf(S.vals[sb.id])); e.sym.appendChild(b);
+e.win.classList.remove("spinning"); e.win.classList.add("land");
+e.win.dataset.t=r.tier; e.root.dataset.t=r.tier;
+paintReel(sb.id,true); sndLand(r.tier);
+},520+i*230);
+});
+setTimeout(function(){
+/* 集計 */
+var best=null, bestTier=-1;
+allSubjects().forEach(function(sb){ var r=results[sb.id]; if(r.tier>bestTier){bestTier=r.tier;best={sb:sb,r:r};}});
+var lamp=$("lamp"+S.turn); if(lamp)lamp.dataset.t=bestTier;
+var delta=totalOf()-prevTotal;
+setTotal(prevTotal);
+var tn=$("totalNum"); tn.classList.remove("bump"); void tn.offsetWidth; tn.classList.add("bump");
+var td=$("totalDelta"); td.textContent=(delta>=0?"+":"")+delta; td.classList.remove("show"); void td.offsetWidth; td.classList.add("show");
+/* フレーバー */
+var fl;
+if(bestTier>=5)fl=pick(FLAVOR.top);
+else if(bestTier>=3)fl=pick(FLAVOR.high);
+else if(bestTier>=1)fl=pick(FLAVOR.mid);
+else fl=pick(FLAVOR.low);
+fl=fl.replace("{s}",best.sb.name);
+fl="【"+study.label+"】"+fl;
+marquee(fl, bestTier>=3?"up":"info");
+S.history.push({y:stage.y, t:stage.t, ev:fl, tier:bestTier, subj:best.sb.name});
+/* 大当たり演出 */
+if(bestTier>=5){
+var st=$("ovStamp");
+$("ovStampText").textContent=bestTier===6?"神起案":"覚醒";
+$("ovStampText").classList.remove("fail");
+$("ovStampSub").textContent=best.sb.name+" +"+best.r.delta;
+st.classList.remove("go","long"); void st.offsetWidth; st.classList.add("go"); if(bestTier===6)st.classList.add("long");
+var f=$("ovFlash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+phone.classList.remove("shake","shake-l"); void phone.offsetWidth; phone.classList.add(bestTier===6?"shake-l":"shake");
+sndStamp();
+}
+/* ラッシュ: 覚醒で突入、次の3スピン継続(再突入で3回に回復) */
+var rushTriggered=false;
+if(bestTier>=5){ if(S.rush<3)rushTriggered=true; S.rush=3;}
+else if(inRush){ S.rush--; }
+if(rushTriggered)marquee("ラッシュ突入！次の3スピンは下限保証＋成長1.4倍","up");
+updateRushUI();
+/* 予備試験の段階判定(短答→論文→口述。通過しないと次へ進めない) */
+if(S.route==="yobi"&&!S.failStage){
+var gs=gateStats();
+if(S.turn===5){
+if(gs.total>=232&&gs.min>=17){ marquee("予備試験 短答式 通過 ― 論文式へ進む","up"); showStamp("通過","予備試験 短答式 合格",false);}
+else { S.failStage="yobi-tanto"; marquee("予備試験 短答式で足切り ― 受験資格は得られなかった","info"); showStamp("不合格","予備試験 短答式で足切り",true);}
+}
+else if(S.turn===6){
+if(gs.total>=268&&gs.max>=50){ marquee("予備試験 論文式 通過 ― 口述へ進む","up"); showStamp("通過","予備試験 論文式 合格",false);}
+else { S.failStage="yobi-ronbun"; marquee("予備試験 論文式で届かず ― 受験資格は得られなかった","info"); showStamp("不合格","予備試験 論文式で届かず",true);}
+}
+else if(S.turn===7){
+if(gs.total>=295&&gs.min>=23){ marquee("予備試験 合格 ― 司法試験の受験資格を得た","up"); showStamp("予備合格","司法試験の受験資格を得た",false);}
+else { S.failStage="yobi-koujutsu"; marquee("予備試験 口述で落選 ― 受験資格は得られなかった","info"); showStamp("不合格","予備試験 口述で落選",true);}
+}
+}
+S.turn++; S.busy=false; btn.classList.remove("is-busy");
+/* 論文式のスピン終了時点で合否を確定。次のターンは合格発表(結果の開示) */
+if(S.turn===10){
+var fs=gateStats();
+S.lockedPass=!S.failStage&&fs.total>=390&&fs.min>=40;
+S.lockTotal=fs.total; S.lockMinId=fs.minId; S.lockMinVal=fs.min;
+if(!S.failStage&&!S.lockedPass)S.failStage="final";
+var lamp10=$("lamp10"); if(lamp10)lamp10.dataset.t=S.lockedPass?"5":"0";
+var gateNames={"yobi-tanto":"予備試験 短答式で不合格","yobi-ronbun":"予備試験 論文式で不合格","yobi-koujutsu":"予備試験 口述で不合格"};
+S.history.push({y:(S.failStage&&gateNames[S.failStage])?"予備試験":"司法試験", t:"合格発表", ev:S.lockedPass?"合格発表 ― 見事、合格":(gateNames[S.failStage]||"合格発表 ― 不合格"), tier:S.lockedPass?5:0, subj:""});
+marquee(S.lockedPass?"合格発表 ― 合格！":"合格発表 ― 結果が出た","info");
+setTimeout(showReveal,950);
+}
+if(S.turn>=12){ setTimeout(showResult,1000); return;}
+if(S.turn===5){ setTimeout(showFork,850); return;}
+markLamp(); setStageHead();
+},520+8*230+260);
+}
+
+/* ===== 分かれ道 ===== */
+function showFork(){
+$("forkTotal").textContent=totalOf();
+show("scrFork");
+}
+function chooseRoute(route){
+S.route=route;
+var yobi=route==="yobi";
+var picked=$(yobi?"cardYobi":"cardLaw"), lost=$(yobi?"cardLaw":"cardYobi");
+picked.classList.add("picked"); lost.classList.add("lost"); sndStamp();
+var b=$("badgeRoute"); b.hidden=false; b.dataset.r=route; b.textContent=yobi?"予備試験ルート":"ロースクールルート";
+toast(yobi?"予備試験ルートで残り7回":"ロースクールルートで残り7回");
+setTimeout(function(){
+picked.classList.remove("picked"); lost.classList.remove("lost");
+show("scrSlot"); markLamp(); setStageHead();
+marquee(yobi?"予備試験ルート突入 ― ブレ幅が大きい分、当たればデカい":"ロースクールルート突入 ― 全科目が底上げされる","up");
+},950);
+}
+
+/* ===== 合格発表(結果の開示) ===== */
+function showReveal(){
+var fs=gateStats();
+var pass=S.lockedPass;
+var minName="";
+allSubjects().forEach(function(sb){ if(sb.id===fs.minId)minName=sb.name;});
+var gateNames={"yobi-tanto":"予備試験 短答式","yobi-ronbun":"予備試験 論文式","yobi-koujutsu":"予備試験 口述"};
+$("rvKicker").textContent=(S.failStage&&gateNames[S.failStage])?"予備試験 結果発表":"司法試験 合格発表";
+var stamp=$("rvStamp");
+stamp.textContent=pass?"合格":"不合格";
+stamp.classList.toggle("fail",!pass);
+if(pass){
+$("rvDetail").textContent="総合力 "+fs.total+" ／ 最低科目 "+minName+" "+fs.min+"点";
+$("rvSub").textContent="合格ライン（総合力390・最低科目40）を突破。推定順位 "+rankOf(fs.total).toLocaleString()+"位（9,000人中）。";
+}else if(gateNames[S.failStage]){
+$("rvDetail").textContent=gateNames[S.failStage]+"で不合格";
+$("rvSub").textContent="この段階を通過できず、司法試験の受験資格は得られなかった。総合力 "+fs.total+" ／ 最低科目 "+minName+" "+fs.min+"点。";
+}else{
+var reasons=[];
+if(fs.total<390)reasons.push("総合力 "+fs.total+"（390まで あと"+(390-fs.total)+"点）");
+if(fs.min<40)reasons.push("最低科目 "+minName+" "+fs.min+"点（40点まで あと"+(40-fs.min)+"点）");
+$("rvDetail").textContent="司法試験 不合格";
+$("rvSub").textContent="届かなかった理由 ― "+reasons.join(" ／ ")+"。合格ラインは総合力390・最低科目40。";
+}
+$("btnRevealNext").textContent=pass?"司法修習へ進む":"浪人の1年へ進む";
+$("reveal").hidden=false;
+sndStamp();
+if(pass)sndFanfare();
+}
+function continueReveal(){
+$("reveal").hidden=true;
+S.turn++;
+markLamp(); setStageHead();
+marquee(S.lockedPass?"司法修習 ― 最後の1年を回そう":"浪人の1年 ― 最後の1回を回そう","info");
+}
+
+/* ===== 結果 ===== */
+function outcome(){
+var total=totalOf(), min=99, minName="", max=0;
+allSubjects().forEach(function(sb){ var v=S.vals[sb.id]; if(v<min){min=v;minName=sb.name;} if(v>max)max=v;});
+var pass=(S.lockedPass!==null&&S.lockedPass!==undefined)?S.lockedPass:(total>=390&&min>=40);
+var tier, title, verdict;
+if(pass&&total>=500&&min>=60){ tier="ur"; title="首席級の答案"; verdict="合格";}
+else if(pass&&total>=450){ tier="ssr"; title="上位合格の法曹"; verdict="合格";}
+else if(pass){ tier="sr"; title="逆転を掴んだ合格者"; verdict="合格";}
+else if(S.failStage==="yobi-tanto"){ tier="n"; title="予備・短答の壁に阻まれた"; verdict="不合格";}
+else if(S.failStage==="yobi-ronbun"){ tier="n"; title="予備・論文の壁に阻まれた"; verdict="不合格";}
+else if(S.failStage==="yobi-koujutsu"){ tier="n"; title="予備・口述であと一歩"; verdict="不合格";}
+else if(min<40&&total>=320){ tier="n"; title="短答の壁に跳ね返された"; verdict="不合格";}
+else if(total>=320){ tier="n"; title="論文の壁、あと一歩"; verdict="不合格";}
+else { tier="n"; title="まだ答案が育ちきらなかった"; verdict="不合格";}
+var career;
+if(verdict==="合格"){
+if(S.aim==="検察官")career="司法修習（第一志望）→ 検察官に任官。被疑者の人生を預かる側へ。";
+else if(S.aim==="裁判官")career="司法修習（第一志望）→ 裁判官に任官。法廷の真ん中で判断する側へ。";
+else career=lawyerCareer(tier);
+}else if(S.failStage==="yobi-tanto"){
+career="予備試験の短答式で足切り。知識の穴がそのまま出た。もう1年、短答から固め直す。";
+}else if(S.failStage==="yobi-ronbun"){
+career="予備試験の論文式で届かず、司法試験の受験資格は得られなかった。起案の本数を増やす1年へ。";
+}else if(S.failStage==="yobi-koujutsu"){
+career="予備試験の口述で落選。最後の受け答えが決め手になった。もう1年、予備に挑む。";
+}else{
+career="受験生をもう1年。落ちた理由は"+minName+"（"+min+"点）。弱点が分かっている分、次は近い。";
+}
+return {tier:tier,title:title,verdict:verdict,career:career,pass:pass,total:total,min:min,minName:minName};
+}
+/* 弁護士合格後の進路抽選: 過疎地(ひまわり基金)は少数派に抑える */
+function lawyerCareer(tier){
+var pool;
+if(tier==="ur"||tier==="ssr"){
+pool=[["街の法律事務所に就職。離婚・相続・借金問題、暮らしの事件と向き合う日々へ",32],
+["四大法律事務所に内定。大型M&Aと国際案件の現場へ",18],
+["都市型公設法律事務所へ。生活困窮者の救済と刑事弁護に力を入れる",18],
+["法務省に任官。制度を作る側から社会正義を考える道へ",10],
+["大手企業の法務部へ。インハウスロイヤーとして経営の内側から支える",12],
+["ひまわり基金法律事務所。弁護士過疎地で最初の相談を受ける人になる",4],
+["即独立開業。看板を掲げ、自分の足で依頼人を探す日々が始まる",6]];
+}else{
+pool=[["街の法律事務所に就職。離婚・相続・借金問題、暮らしの事件と向き合う日々へ",45],
+["四大法律事務所に内定。大型M&Aと国際案件の現場へ",6],
+["都市型公設法律事務所へ。生活困窮者の救済と刑事弁護に力を入れる",15],
+["法務省に任官。制度を作る側から社会正義を考える道へ",10],
+["大手企業の法務部へ。インハウスロイヤーとして経営の内側から支える",13],
+["ひまわり基金法律事務所。弁護士過疎地で最初の相談を受ける人になる",5],
+["即独立開業。看板を掲げ、自分の足で依頼人を探す日々が始まる",6]];
+}
+var r=Math.random()*100, acc=0, chosen=pool[0][0];
+for(var i=0;i<pool.length;i++){ acc+=pool[i][1]; if(r<acc){ chosen=pool[i][0]; break; } }
+return "司法修習 → "+chosen+"。";
+}
+function radarSVG(){
+var list=allSubjects(), n=list.length;
+var cx=100, cy=100, R=74;
+function pt(i,v,rScale){
+var ang=-Math.PI/2+i*(Math.PI*2/n), r=R*(rScale!==undefined?rScale:v/99);
+return (cx+r*Math.cos(ang)).toFixed(1)+","+(cy+r*Math.sin(ang)).toFixed(1);
+}
+var s="";
+[0.33,0.66,1].forEach(function(f){
+var pts=list.map(function(_,i){ return pt(i,0,f);}).join(" ");
+s+='<polygon class="web" points="'+pts+'"/>';
+});
+list.forEach(function(_,i){ s+='<line class="spoke" x1="100" y1="100" x2="'+pt(i,99).split(",")[0]+'" y2="'+pt(i,99).split(",")[1]+'"/>';});
+var shape=list.map(function(sb,i){ return pt(i,S.vals[sb.id]);}).join(" ");
+s+='<polygon class="shape" points="'+shape+'"/>';
+list.forEach(function(sb,i){
+var p=pt(i,0,1.22).split(",");
+s+='<text x="'+p[0]+'" y="'+(+p[1]+4)+'" text-anchor="middle" font-size="10.5" font-weight="900" fill="currentColor" opacity="0.65">'+sb.name+'</text>';
+});
+return s;
+}
+var lastOutcome=null, lastRank=0;
+function showResult(){
+var o=outcome(); lastOutcome=o; lastRank=rankOf(o.total);
+var cert=$("cert"); cert.dataset.tier=o.tier;
+$("certVerdict").textContent=o.verdict;
+$("certVerdict").classList.toggle("fail",!o.pass);
+$("certTitle").textContent=o.title;
+$("certName").innerHTML="";
+var nm=document.createElement("span"); nm.textContent=S.name+" さん"; $("certName").appendChild(nm);
+var t1=document.createElement("span"); t1.className="tag"; t1.textContent="志望 "+S.aim; $("certName").appendChild(t1);
+var t2=document.createElement("span"); t2.className="tag shu"; t2.textContent="選択 "+S.sel; $("certName").appendChild(t2);
+var t3=document.createElement("span"); t3.className="tag"; t3.textContent=(S.route==="yobi"?"予備試験ルート":"ロースクールルート")+" / "+S.style; $("certName").appendChild(t3);
+var sum=$("certSummary");
+sum.classList.toggle("pass",o.pass);
+if(o.pass)sum.textContent="司法試験 合格 ― 推定順位 "+lastRank.toLocaleString()+"位（9,000人中）";
+else if(S.failStage==="yobi-tanto")sum.textContent="予備試験・短答式で不合格 ― 司法試験は受験できなかった";
+else if(S.failStage==="yobi-ronbun")sum.textContent="予備試験・論文式で不合格 ― 司法試験は受験できなかった";
+else if(S.failStage==="yobi-koujutsu")sum.textContent="予備試験・口述で不合格 ― 司法試験は受験できなかった";
+else{
+var rs=[];
+if(o.total<390)rs.push("総合力あと"+(390-o.total)+"点");
+if(o.min<40)rs.push(o.minName+"あと"+(40-o.min)+"点");
+sum.textContent="司法試験 不合格 ― "+(rs.length?rs.join("・"):"判定ラインに届かず");
+}
+$("certTotal").textContent=o.total;
+$("certRank").textContent=lastRank.toLocaleString();
+$("radar").innerHTML=radarSVG();
+var ul=$("abilList"); ul.innerHTML="";
+allSubjects().forEach(function(sb){
+var li=document.createElement("li");
+li.innerHTML="<span>"+sb.name+(S.vals[sb.id]<40?'<em class="abil-warn">足切り圏</em>':"")+"</span><b>"+gradeOf(S.vals[sb.id])+"</b><i>"+S.vals[sb.id]+"<small>点</small></i>";
+ul.appendChild(li);
+});
+$("certCareer").textContent=o.career;
+var hist=$("certHist"); hist.innerHTML="";
+S.history.forEach(function(h,i){
+var li=document.createElement("li");
+var em=document.createElement("em"); em.textContent=(i+1)+". "+h.y;
+var sp=document.createElement("span"); sp.textContent=h.ev;
+li.appendChild(em); li.appendChild(sp);
+if(h.subj){ var u=document.createElement("u"); u.textContent=h.subj+" ↑"; li.appendChild(u);}
+hist.appendChild(li);
+});
+show("scrResult");
+if(o.pass)sndFanfare();
+document.querySelector(".res-scroll").scrollTop=0;
+}
+function resultText(){
+var o=lastOutcome; if(!o)return "";
+var lines=[
+"司法試験人生スロット結果",
+S.name+" さん / 志望:"+S.aim+" / 選択科目:"+S.sel+" / "+(S.route==="yobi"?"予備試験ルート":"ロースクールルート"),
+"称号: "+o.title+"（"+o.verdict+"）",
+"総合力 "+o.total+" / 推定順位 "+lastRank.toLocaleString()+"位（9,000人中）",
+allSubjects().map(function(sb){ return sb.name+" "+gradeOf(S.vals[sb.id])+"("+S.vals[sb.id]+")";}).join(" / "),
+"進路: "+o.career
+];
+return lines.join("\n");
+}
+
+/* ===== Xシェア(公開先URLを使う) ===== */
+var SHARE_URL="https://xdcyw.net/shihoshiken-slot/";
+function shareX(text){
+var u="https://twitter.com/intent/tweet?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(SHARE_URL);
+window.open(u,"_blank","noopener,width=600,height=540");
+}
+
+/* ===== 開始・リセット ===== */
+function startGame(){
+S=newState();
+S.name=($("inName").value||"").trim()||"受験生";
+S.aim=document.querySelector("#segAim button.on").dataset.v;
+S.style=document.querySelector("#segStyle button.on").dataset.v;
+S.sel=document.querySelector("#chipsSel button.on").dataset.v;
+S.vals["minsosho"]-=3;
+if(S.aim==="弁護士")S.vals["minsosho"]+=3;
+if(S.aim==="検察官")S.vals["keiho"]+=3;
+if(S.aim==="裁判官")S.vals["minpo"]+=3;
+phone.classList.remove("zone"); S.zone=false;
+$("badgeRoute").hidden=true;
+$("reveal").hidden=true;
+updateRushUI();
+buildReels(); buildRail(); setStageHead(); setTotal();
+show("scrSlot");
+marquee(S.name+"さんの受験生活、スタート。最初の1年を回そう","info");
+}
+
+/* ===== イベント ===== */
+function segWire(id){
+var box=$(id);
+box.addEventListener("click",function(ev){
+var b=ev.target.closest("button"); if(!b)return;
+box.querySelectorAll("button").forEach(function(x){ x.classList.remove("on");});
+b.classList.add("on"); ac();
+});
+}
+segWire("segAim"); segWire("segStyle"); segWire("chipsSel");
+$("btnStart").addEventListener("click",function(){ ac(); tone(660,0,0.09,"sine",0.05); startGame();});
+$("btnSpin").addEventListener("click",spin);
+$("cardYobi").addEventListener("click",function(){ chooseRoute("yobi");});
+$("cardLaw").addEventListener("click",function(){ chooseRoute("law");});
+$("btnAgain").addEventListener("click",function(){ startGame();});
+$("btnRevealNext").addEventListener("click",continueReveal);
+$("btnShareTitle").addEventListener("click",function(){
+shareX("司法試験人生スロット ― 大学1年から修習まで、全12回で法曹人生が決まる。回すのはスロット、書くのは答案。");
+});
+$("btnShare").addEventListener("click",function(){
+if(!lastOutcome)return;
+shareX(S.name+"さんの結果："+lastOutcome.title+"（"+lastOutcome.verdict+"）総合力"+lastOutcome.total+"・推定順位"+lastRank.toLocaleString()+"位 #司法試験人生スロット");
+});
+$("btnTop").addEventListener("click",function(){ show("scrTitle");});
+$("btnSnd").addEventListener("click",function(){
+muted=!muted; this.classList.toggle("is-off",muted);
+if(!muted)sndTick();
+});
+$("btnCopy").addEventListener("click",function(){
+var txt=resultText(); if(!txt)return;
+function done(){ toast("結果をコピーしました");}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(txt).then(done,function(){ fallback();});
+} else fallback();
+function fallback(){
+var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); done();}catch(e){ toast("コピーできませんでした");}
+document.body.removeChild(ta);
+}
+});
+document.addEventListener("keydown",function(e){
+if((e.code==="Space"||e.code==="Enter")&&$("scrSlot").classList.contains("is-on")){
+e.preventDefault(); spin();
+}
+});
+S=newState(); buildReels();
+})();
+</script>
+</body>
+</html>
