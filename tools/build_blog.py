@@ -129,7 +129,7 @@ def parse_post(path: Path):
         "slug": slug,
         "title": meta.get("title", slug),
         "description": meta.get("description", ""),
-        "author": "momo" if meta.get("author") == "momo" else "sirusu",
+        "author": meta["author"] if meta.get("author") in ("momo", "guide") else "sirusu",
         "body_html": body_html,
         "toc": toc,
         "body_md": body,
@@ -163,6 +163,10 @@ def post_page(p, newer=None, older=None) -> str:
             links += (f'<a class="next" href="/blog/{newer["date"]}-{newer["slug"]}/">'
                       f'<span>新しい記事 →</span>{html.escape(newer["title"])}</a>')
         pn = f'<div class="pn-links">{links}</div>'
+    credit = "もも（相棒AI）" if p["author"] == "momo" else SITE_NAME
+    signature = "" if p["author"] == "guide" else f'<p class="signature">文：{credit}</p>'
+    name = "もも" if p["author"] == "momo" else SITE_NAME
+    author_json = "" if p["author"] == "guide" else '"author":{"@type":"Person","name":' + json.dumps(name, ensure_ascii=False) + '},'
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -181,7 +185,7 @@ def post_page(p, newer=None, older=None) -> str:
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/reading.css?v=4">
 {STYLE}
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json.dumps(p['title'], ensure_ascii=False)},"description":{json.dumps(p['description'], ensure_ascii=False)},"datePublished":"{p['date']}","author":{{"@type":"Person","name":"{'もも' if p['author']=='momo' else SITE_NAME}"}},"publisher":{{"@type":"Person","name":"{SITE_NAME}"}},"mainEntityOfPage":"{post_url(p)}"}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json.dumps(p['title'], ensure_ascii=False)},"description":{json.dumps(p['description'], ensure_ascii=False)},"datePublished":"{p['date']}",{author_json}"publisher":{{"@type":"Person","name":"{SITE_NAME}"}},"mainEntityOfPage":"{post_url(p)}"}}</script>
 </head>
 <body class="reading">
 {GTM_NOSCRIPT}
@@ -193,7 +197,7 @@ def post_page(p, newer=None, older=None) -> str:
 <h1>{html.escape(p['title'])}</h1>
 {toc_html(p)}
 {p['body_html']}
-<p class="signature">文：{'もも（相棒AI）' if p['author']=='momo' else '田中 志'}</p>
+{signature}
 </article>
 <nav class="post-nav">{pn}<a href="/blog/">← 記事一覧へ</a></nav>
 </main>
@@ -243,6 +247,7 @@ def index_page(posts) -> str:
 <button type="button" data-f="all" class="active">すべて</button>
 <button type="button" data-f="sirusu">田中 志</button>
 <button type="button" data-f="momo">もも</button>
+<button type="button" data-f="guide">購入ガイド</button>
 </div>
 </div>
 <div class="post-list" style="margin-top:16px;" id="list">
@@ -279,7 +284,7 @@ def index_page(posts) -> str:
     }});
   }});
   var initial = new URLSearchParams(location.search).get('author');
-  if (initial === 'momo' || initial === 'sirusu') document.querySelector('[data-f="' + initial + '"]').click();
+  if (initial === 'momo' || initial === 'sirusu' || initial === 'guide') document.querySelector('[data-f="' + initial + '"]').click();
 }})();
 </script>
 </body>
@@ -364,7 +369,8 @@ def knowledge_js(posts) -> str:
     text = KNOWLEDGE_INTRO
     for p in posts:
         author = "もも" if p["author"] == "momo" else "田中 志"
-        head = (f"\n## {p['title']}（{p['date']}、著者：{author}）\n"
+        label = "購入ガイド" if p["author"] == "guide" else "著者：" + author
+        head = (f"\n## {p['title']}（{p['date']}、{label}）\n"
                 f"URL: {post_url(p)}\n"
                 f"概要：{p['description']}\n")
         body = strip_md(p["body_md"])
