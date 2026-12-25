@@ -55,4 +55,6 @@ LAMYのブルーブラックで比べます。カートリッジの「T 10」は
 
 参考　LAMY公式の[インク容量](https://www.lamy.com/en-jp/ink)・[T 10](https://www.lamy.com/ja-jp/p/lamy-t-10/49729324941659)・[T 52](https://www.lamy.com/ja-jp/p/lamy-t52)・[Z 28](https://www.lamy.com/ja-jp/p/lamy-z-28)
 
+関連記事　[LAMY サファリをジェットストリームに替えるには？](/blog/2026-12-25-writing-lamy-safari-jetstream/)
+
 ボトルの写真は、撮影した画像の背景や明るさをAIで調整しています。

@@ -110,3 +110,22 @@ nav.post-nav a:hover { color: var(--accent); }
 .pn-links a span { display: block; font-size: 11px; font-weight: 500; color: var(--sub); margin-bottom: 2px; }
 .pn-links a:only-child { flex: 0 1 48%; }
 .pn-links a.next:only-child { margin-left: auto; }
+
+/* Keep the refill lettering visible when framing the portrait photos. */
+article img[src="/assets/safari-yellow.webp"],
+article img[src="/assets/safari-m17.webp"] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 65%;
+}
+article img[src="/assets/safari-m17.webp"] { object-position: 50% 34%; }
+article img[src="/assets/orient-bambino-brown.webp"] {
+  display: block;
+  width: min(100%, 420px);
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: 80% center;
+  margin: 0 auto;
+}
