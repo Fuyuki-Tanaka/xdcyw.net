@@ -8,4 +8,4 @@ NAV = """<header class="mast"><div class="rail">
 <a class="ask" href="/ask/"><img src="/assets/momo.svg" width="30" height="30" alt="">サイト内検索</a>
 </div></header>"""
 FOOT = """<footer class="base"><div class="rail"><span>© 2026 田中 志</span>
-<a href="/">ホーム</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/tools-books/">勉強の道具と本</a><a href="/affiliate/">アフィリエイト</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a><a href="/feed.xml">RSS</a></div><div class="rail affiliate-note">Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</div></footer>"""
+<a href="/">ホーム</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/tools-books/">勉強の道具と本</a><a href="/affiliate/">買いもの手帖</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a><a href="/feed.xml">RSS</a></div><div class="rail affiliate-note">Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</div></footer>"""
