@@ -1,6 +1,6 @@
 """Static pages built alongside the blog. App URLs are kept in one place."""
 from html import escape
-from layout import NAV, FOOT, STYLE
+from layout import NAV, FOOT, STYLE, GTM_NOSCRIPT
 
 APPS = [
  ('tanto','短答ノート','学習・メモ','司法試験・予備試験の短答7科目に対応。手元の過去問を解いて○・△・×で記録し、翌日に復習する問題を確認できます。'),
@@ -55,7 +55,7 @@ def page(root,path,title,desc,body):
 <meta property="og:image" content="https://xdcyw.net/assets/desk.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="田中 志 ブログ">
 <link rel="icon" href="/assets/momo.svg">{STYLE}
-</head><body>{NAV}<main class="rail">{body}</main>{FOOT}</body></html>
+</head><body>{GTM_NOSCRIPT}{NAV}<main class="rail">{body}</main>{FOOT}</body></html>
 ''',encoding='utf-8')
 
 def build_pages(root, posts):

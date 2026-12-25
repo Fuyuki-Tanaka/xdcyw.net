@@ -15,7 +15,7 @@ import html
 import json
 import re
 import sys
-from layout import STYLE, NAV, FOOT
+from layout import STYLE, NAV, FOOT, GTM_NOSCRIPT
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -166,6 +166,7 @@ def post_page(p, newer=None, older=None) -> str:
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json.dumps(p['title'], ensure_ascii=False)},"description":{json.dumps(p['description'], ensure_ascii=False)},"datePublished":"{p['date']}","author":{{"@type":"Person","name":"{'もも' if p['author']=='momo' else SITE_NAME}"}},"publisher":{{"@type":"Person","name":"{SITE_NAME}"}},"mainEntityOfPage":"{post_url(p)}"}}</script>
 </head>
 <body class="reading">
+{GTM_NOSCRIPT}
 {NAV}
 <main class="wrap">
 {'<aside class="note">この記事は公開当時の記録です。現在、AIチャットは休止中です。<a href="/ask/">サイト内検索へ →</a></aside>' if p['slug']=='momo-ni-kiku' else ''}
@@ -211,6 +212,7 @@ def index_page(posts) -> str:
 {STYLE}
 </head>
 <body class="reading">
+{GTM_NOSCRIPT}
 {NAV}
 <main class="wrap">
 <h1 class="blog-title">{BLOG_TITLE}</h1>
