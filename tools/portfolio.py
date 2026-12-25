@@ -103,10 +103,26 @@ def build_pages(root, posts):
 <p>サイトやアプリへのご意見、記事の訂正・削除のご相談は<a href="/contact/">お問い合わせ</a>からお願いします。</p></section>''')
     page(root,'contact','お問い合わせ | 田中 志','サイトや開発作品に関する田中 志への連絡方法。','''
 <section class="prose"><h1>お問い合わせ</h1>
-<p>サイトやアプリへのご意見、記事の訂正や削除のご相談は、運営者の田中 志まで、Xのメッセージでお知らせください。</p>
+<p>サイトやアプリへのご意見、記事の訂正や削除のご相談は、下記のフォームからお送りください。Xのメッセージでも受け付けています。</p>
+<form class="contact-form" action="https://formsubmit.co/Fuyuki.hatune@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="【xdcyw.net】お問い合わせ">
+<input type="hidden" name="_next" value="https://xdcyw.net/contact/thanks/">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>お名前（任意）<input type="text" name="name" autocomplete="name"></label>
+<label>メールアドレス（返信用）<input type="email" name="email" required autocomplete="email"></label>
+<label>種別<select name="category"><option>ご意見・ご感想</option><option>アプリの不具合</option><option>記事の訂正・削除のご相談</option><option>その他</option></select></label>
+<label>本文<textarea name="message" rows="7" required></textarea></label>
+<button type="submit" class="primary">送信する</button>
+</form>
+<p>フォームから送信された内容は、送信サービス（FormSubmit）を経由して運営者にメールで届きます。パスワードや個人の記録、第三者の情報は送らないでください。</p>
 <a class="primary" href="https://x.com/Sirusu_Tanaka">X で @Sirusu_Tanaka を開く ↗</a>
 <h2>不具合を報告するときは</h2><p>アプリ名または記事のURL、使っていた端末やブラウザ、どの操作で何が起きたかを添えてください。パスワードや個人の記録、第三者の情報を含む画像は送らないでください。</p>
 <p>サイト内検索に入力した内容は運営者には届きません。</p></section>''')
+    page(root,'contact/thanks','送信しました | 田中 志','お問い合わせを送信しました。','''
+<section class="prose"><h1>送信しました</h1>
+<p>お問い合わせありがとうございます。内容を確認のうえ、必要な場合は入力いただいたメールアドレスへ返信します。</p>
+<p><a class="textlink" href="/">ホームへ戻る →</a></p></section>''')
     page(root,'privacy','プライバシーポリシー | 田中 志','xdcyw.netでのアクセス情報、サイト内検索、広告とCookieの取り扱い。','''
 <section class="prose"><h1>プライバシーポリシー</h1><p>運営者　田中 志　／　2026年12月25日</p>
 <h2>サイトの閲覧</h2><p>このサイトはCloudflareを通じて配信しています。ページの配信や不正アクセス対策のため、IPアドレス、アクセス日時、ブラウザの情報などが処理されることがあります。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflareのプライバシーポリシー</a></p>
@@ -115,7 +131,7 @@ def build_pages(root, posts):
 <h2>広告とCookie</h2><p>当サイトではGoogle AdSenseの導入を予定しています。広告の配信時には、Googleを含む第三者配信事業者がCookieを使って、当サイトや他のサイトへの過去のアクセスに基づく広告を表示することがあります。Googleやそのパートナーは広告Cookie、ウェブビーコン、IPアドレスなどを利用して情報を収集し、広告の選択や効果測定に使用することがあります。</p>
 <p><a href="https://myadcenter.google.com/">マイ アド センター</a>でGoogleのパーソナライズド広告を無効にできます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのデータ利用について</a>をご覧ください。その他の参加事業者については<a href="https://optout.aboutads.info/">広告の選択設定</a>を利用できます。</p>
 <h2>アフィリエイト広告</h2><p><strong>Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</strong>当サイトでは、実際に使用している法律書、勉強用品、文房具などを紹介し、Amazon.co.jpへのアフィリエイトリンクを掲載することがあります。リンク先で購入が行われた場合、購入者に追加の費用が発生することなく、当サイト運営者に紹介料が支払われることがあります。</p><p>商品の価格、在庫、仕様は変更される場合があります。購入前にリンク先の最新情報をご確認ください。紹介内容は運営者の使用経験や調査に基づくもので、商品の効果や試験合格を保証するものではありません。</p>
-<h2>お問い合わせと外部サービス</h2><p>Xでいただいた情報は、お問い合わせへの対応と不具合の調査に利用します。Xや、作品一覧から移動する各アプリの情報の取り扱いは、それぞれのサービスでご確認ください。</p><a href="/contact/">運営者に問い合わせる →</a></section>''')
+<h2>お問い合わせと外部サービス</h2><p>お問い合わせフォーム（送信にはFormSubmitを利用しています）やXでいただいた情報は、お問い合わせへの対応と不具合の調査に利用します。Xや、作品一覧から移動する各アプリの情報の取り扱いは、それぞれのサービスでご確認ください。</p><a href="/contact/">運営者に問い合わせる →</a></section>''')
 
     affiliate_items = [
         ('有斐閣判例六法 令和9年版','4641003475','条文の横で判例の要点を確認するための六法。勉強中に条文と判例を行き来する入口として使っています。'),
