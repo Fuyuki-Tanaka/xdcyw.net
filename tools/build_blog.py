@@ -43,8 +43,10 @@ def inline(md: str) -> str:
     return s
 
 
-def render_markdown(md: str) -> str:
+def render_markdown(md: str):
     out, para, lst = [], [], None
+    toc = []
+    sec = [0]
 
     def flush_para():
         if para:
@@ -72,7 +74,15 @@ def render_markdown(md: str) -> str:
         elif re.match(r"^#{1,3}\s", line):
             flush_para(); flush_list()
             level = len(line) - len(line.lstrip("#"))
-            out.append(f"<h{level}>" + inline(line[level:].strip()) + f"</h{level}>")
+            text = line[level:].strip()
+            if level in (2, 3):
+                sec[0] += 1
+                hid = f"sec-{sec[0]}"
+                plain = re.sub(r"[*`]", "", text)
+                toc.append((level, hid, plain))
+                out.append(f'<h{level} id="{hid}">' + inline(text) + f"</h{level}>")
+            else:
+                out.append(f"<h{level}>" + inline(text) + f"</h{level}>")
         elif line.strip() == "---":
             flush_para(); flush_list()
             out.append("<hr>")
@@ -96,7 +106,7 @@ def render_markdown(md: str) -> str:
             para.append(line.strip())
         i += 1
     flush_para(); flush_list()
-    return "\n".join(out)
+    return "\n".join(out), toc
 
 
 def parse_post(path: Path):
@@ -113,13 +123,15 @@ def parse_post(path: Path):
             body = text[end + 4:].lstrip("\n")
     m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)", path.stem)
     date, slug = (m.group(1), m.group(2)) if m else ("", path.stem)
+    body_html, toc = render_markdown(body)
     return {
         "date": meta.get("date", date),
         "slug": slug,
         "title": meta.get("title", slug),
         "description": meta.get("description", ""),
         "author": "momo" if meta.get("author") == "momo" else "sirusu",
-        "body_html": render_markdown(body),
+        "body_html": body_html,
+        "toc": toc,
         "body_md": body,
     }
 
@@ -132,6 +144,17 @@ def author_badge(p) -> str:
 
 def post_url(p) -> str:
     return f"{SITE_URL}/blog/{p['date']}-{p['slug']}/"
+
+
+def toc_html(p) -> str:
+    toc = p.get("toc") or []
+    if len(toc) < 2:
+        return ""
+    items = "".join(
+        f'<li class="toc-h{level}"><a href="#{hid}">{html.escape(text)}</a></li>'
+        for level, hid, text in toc
+    )
+    return f'<nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ol>{items}</ol></nav>'
 
 
 def post_page(p, newer=None, older=None) -> str:
@@ -173,6 +196,7 @@ def post_page(p, newer=None, older=None) -> str:
 <article>
 <div class="date">{p['date']}{author_badge(p)}</div>
 <h1>{html.escape(p['title'])}</h1>
+{toc_html(p)}
 {p['body_html']}
 </article>
 <nav class="post-nav">{pn}<a href="/blog/">← 記事一覧へ</a></nav>

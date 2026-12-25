@@ -80,7 +80,7 @@ main.rail>.prose{margin-inline:auto!important}
 .reading article h2{display:block}
 .reading .post-name{font-family:inherit;font-size:18px}
 .reading .post-desc{font-size:14px}
-.reading .post-item{padding:21px 24px}
+.reading .post-item{padding:18px 2px}
 .reading .note{line-height:1.8}
 @media(min-width:1500px){.hero{background-size:auto,auto 100%}}
 @media(max-width:1140px){
