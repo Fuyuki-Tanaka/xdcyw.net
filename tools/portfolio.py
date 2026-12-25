@@ -156,7 +156,7 @@ def build_pages(root, posts):
 <h2>六法と逐条整理</h2><div class="products">{affiliate_cards[0]}{affiliate_cards[1]}</div>
 <h2>民法の演習</h2><div class="products">{affiliate_cards[2]}{affiliate_cards[3]}</div>
 <h2>短答過去問</h2><div class="products">{affiliate_cards[4]}{affiliate_cards[5]}</div>
-<h2>書く道具</h2><p><a class="textlink" href="/blog/2026-12-25-writing-lamy-al-star-ef/">PR　勉強用のLAMYアルスターEFにコンバーターは必要？　試し書き用紙付き →</a></p><div class="products">{affiliate_cards[6]}</div>
+<h2>書く道具</h2><p><a class="textlink" href="/blog/2026-12-25-writing-lamy-al-star-ef/">PR　勉強用のLAMYアルスターEFにコンバーターは必要？ →</a></p><div class="products">{affiliate_cards[6]}</div>
 <section class="prose"><h2>選び方</h2><p>本は、読むためだけではなく「間違えた理由を次に使える形へ変える」ために選んでいます。六法で条文と判例を確認し、択一六法で知識を条文順に並べ直し、過去問で使えるかどうかを試す。演習書では、知識を答案の構成へ変換する練習をします。</p><p>万年筆は、長時間の暗記ではなく、考えを紙に出して構造を見るための道具です。字幅や握り心地は人によって合うものが違うため、可能なら実物で書き味を確かめてください。</p></section></section>""")
 
     results = [
