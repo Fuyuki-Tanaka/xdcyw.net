@@ -153,12 +153,16 @@ footer.base{padding-top:44px}
 .lookup input{display:block;margin:8px 0;width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
 #count{font-size:14px;color:var(--sub);margin-bottom:12px}
 
-.contact-form{display:grid;gap:16px;margin:22px 0 26px;max-width:640px}
-.contact-form label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.contact-form input,.contact-form select,.contact-form textarea{font:inherit;font-size:16px;font-weight:400;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px}
-.contact-form textarea{resize:vertical}
-.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:3px solid var(--accent);outline-offset:1px}
-.contact-form button{justify-self:start;border:none;cursor:pointer;font:inherit}
+.contact-form{display:grid;gap:18px;margin:24px 0 28px;max-width:640px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px 24px;box-shadow:var(--shadow)}
+.contact-form label{display:grid;gap:7px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--text)}
+.contact-form input,.contact-form select,.contact-form textarea{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:16px;font-weight:400;letter-spacing:0;color:var(--text);background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:12px 14px;line-height:1.5}
+.contact-form select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23605f79' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.contact-form textarea{resize:vertical;min-height:150px;line-height:1.7}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--sub)}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.contact-form button{justify-self:start;border:none;cursor:pointer;font:inherit;font-size:15px;font-weight:700;padding:13px 30px;margin-top:2px}
+.contact-form button:active{transform:translateY(1px)}
+@media(max-width:730px){.contact-form{padding:20px 16px}.contact-form button{width:100%}}
 .affiliate-note{padding-top:0!important;border-top:0!important;font-size:12px}
 .pr-note{border:1px solid var(--border);background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:20px 0 28px}
 .affiliate-card{grid-template-columns:1fr auto}
