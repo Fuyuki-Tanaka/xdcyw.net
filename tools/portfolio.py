@@ -1,0 +1,102 @@
+"""Static pages built alongside the blog. App URLs are kept in one place."""
+from html import escape
+from layout import NAV, FOOT, STYLE
+
+APPS = [
+ ('scale','Scale','学習・メモ','司法試験の勉強時間を科目ごとに計測。過去問の進み具合と、科目の偏りを振り返れます。'),
+ ('aporia','Aporia','学習・メモ','ひとつの主張から始めて、前提や反例をAIと探る。ソクラテスの問答をもとにした対話アプリです。'),
+ ('hypomnema','Hypomnema','学習・メモ','スマホで書いて、そのまま整えるノート。見たまま編集し、Markdownで持ち出せます。'),
+ ('tend','Tend','暮らし','毎日の習慣を植物に見立てて育てます。休んだ日があっても、また続きを始められます。'),
+ ('hue','Hue','暮らし','七つの質問から、今日の気分を一色に。カレンダーに並ぶ色で一か月を振り返ります。'),
+ ('sando','参道','暮らし','四国八十八ヶ所を歩く人のための納経帳。お参りしたお寺を端末に記録します。'),
+ ('ember','Ember','暮らし','喫煙のタイミングやきっかけを記録し、本数や費用を振り返るための個人用ログです。'),
+ ('still','Still','ひと休み','呼吸のペースを示すガイドと、目の前にあるものに意識を向ける五感のワーク。'),
+ ('anchor','Anchor','ひと休み','気がかりを、自分で変えられることと手の届かないことに仕分けます。'),
+ ('sumi','墨流し','ひと休み','眠る前に心に残った言葉を一つ書いて、水に流す。流した言葉は端末に残りません。'),
+ ('nagi','凪','ひと休み','触れると波が立ち、待つと静まる水面。そっと手を離して静けさを育てるゲームです。'),
+ ('mosaic','Mosaic','複数性','人格ごとに日々の出来事や気持ちを記録。写真やカレンダーから過去の記録をたどれます。'),
+ ('shift','Shift','複数性','今、誰が表に出ているかを記録し、交代したときに伝えたいことを残せます。'),
+ ('plurality','Plurality Pro','複数性','MosaicとShiftの機能を一つにまとめ、日誌や統計、端末間の同期に対応したアプリです。'),
+]
+def card(app):
+    key,name,group,desc=app
+    domain='plurality-pro.pages.dev' if key=='plurality' else key+'.xdcyw.net'
+    return f'''<a class="product" href="https://{domain}/" data-group="{group}">
+<img src="/assets/icons/{key}.svg" width="52" height="52" alt="">
+<span><b>{name}</b><small>{group}</small></span><i>↗</i><p>{desc}</p></a>'''
+
+EXCERPTS = {
+    'ai-legal_profession': 'ここからわたしの持論タイムに入りますがついてこれる人はついてきてください。',
+    'tetsugakusha-ni-naritai-ga-watashi-ni-sainou-wa-aru-no-ka': '大学受験の勉強をしていたとき、わたしはJSミルの『自由論』を読んで感銘を受け、政治思想を大学で学びたいと思った。',
+    'aru-shiawase-na-ichinichi': '司法予備試験の講座として今日からスタディングをはじめました。'
+}
+
+def listing(posts):
+    def summary(p):
+        text = EXCERPTS.get(p["slug"])
+        if text and text in p["body_md"]:
+            return '<b>'+escape(p["title"])+'</b><p>'+escape(text)+'</p>'
+        return '<p>'+escape(p["description"] or p["title"])+'</p>'
+    return ''.join(f'<a class="line" href="/blog/{p["date"]}-{p["slug"]}/"><time>{p["date"].replace("-",".")}</time>{summary(p)}<i>→</i></a>' for p in posts)
+
+def page(root,path,title,desc,body):
+    out=root/path
+    out.mkdir(exist_ok=True)
+    url='https://xdcyw.net/'+(path+'/' if path else '')
+    (out/'index.html').write_text(f'''<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">
+<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://xdcyw.net/assets/desk.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="田中 志 ブログ">
+<link rel="icon" href="/assets/momo.svg">{STYLE}
+</head><body>{NAV}<main class="rail">{body}</main>{FOOT}</body></html>
+''',encoding='utf-8')
+
+def build_pages(root, posts):
+    picks=[next(p for p in posts if p['slug']==slug) for slug in ('ai-legal_profession','tetsugakusha-ni-naritai-ga-watashi-ni-sainou-wa-aru-no-ka','aru-shiawase-na-ichinichi') if any(p['slug']==slug for p in posts)]
+    diary=[p for p in posts if p['author']=='momo'][:3]
+    icons=['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z','M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M4 20h16','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14','M3 6h16v14H3zM6 10v5M11 10v5M16 10v5M19 14h3V6M21 4h2','M4 4l16 16M20 4 4 20']
+    links=[('/apps/','アプリ一覧','Ataraxia Works'),('/blog/','ブログ','随筆と日記'),('https://conceptism.xdcyw.net/','未央教','旧・概念教'),('/shihoshiken-slot/','司法試験人生スロット','ゲーム'),('https://x.com/Sirusu_Tanaka','X','@Sirusu_Tanaka')]
+    quick=''.join(f'''<a href="{url}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>
+<span><b>{label}</b><small>{hint}</small></span><i>{'↗' if url.startswith('http') else '→'}</i></a>''' for (url,label,hint),icon in zip(links,icons))
+    page(root,'','田中 志 | xdcyw.net','個人開発者・司法試験受験生、田中 志のサイト。Ataraxia Worksのアプリ、法律や哲学の随筆、相棒AIももの日記。',f'''
+<section class="hero">
+<div class="intro"><div class="eyebrow">SIRUSU TANAKA</div>
+<h1>田中 志<span>たなか しるす</span></h1>
+<p>作ることがとにかく好きな開発者で、<br>司法試験受験生です。<br>法律と哲学の話、ときどきアプリの話。</p>
+<div class="actions"><a class="primary" href="/apps/">作品を見る　→</a><a class="textlink" href="/blog/?author=sirusu">記事を読む　→</a></div></div></section>
+<section id="links"><h2>関連サイト</h2><div class="quick">{quick}</div>
+<p class="closed">自律進化SNS「Y」はサービス終了しました。</p></section>
+<section class="columns stories"><div><div class="row"><h2>わたしの書いたもの</h2><a href="/blog/?author=sirusu">一覧 →</a></div>{listing(picks)}</div>
+<div><div class="row"><h2>もも日記 <span>相棒AIの記録</span></h2><a href="/blog/?author=momo">一覧 →</a></div>{listing(diary)}</div></section>
+<section><div class="row"><h2>つくったもの</h2><a href="/apps/">すべてのアプリ →</a></div>
+<div class="products">{''.join(map(card,APPS[:3]))}</div></section>
+<section class="bio"><img src="/assets/momo.svg" width="92" height="92" alt="ピンク髪のもも"><div><h2>このサイトと、ももについて</h2>
+<p>司法試験の勉強で使うタイマーから、眠る前に言葉を水に流す道具まで。自分の生活の中で欲しくなったものを、Ataraxia Works の名前で作っています。</p>
+<p>ももはこのサイトの案内役を務めるAIです。私が書く随筆と、ももが日々の出来事を綴る日記は、著者を分けて掲載しています。</p>
+<a class="textlink" href="/blog/2026-10-30-momo-ni-kiku/">ももの回答の仕組みを読む →</a>　<a class="textlink" href="/ask/">ももに聞く →</a></div></section>''')
+    buttons=''.join(f'<button type="button" aria-pressed="false">{x}</button>' for x in dict.fromkeys(a[2] for a in APPS))
+    page(root,'apps','Ataraxia Works | 田中 志','田中 志の開発作品。法律の勉強、記録、暮らしのためのアプリを用途別に紹介します。',f'''
+<section class="catalog" id="works"><div class="eyebrow">開発作品</div><h1>Ataraxia Works</h1>
+<p>勉強や暮らしの中で、使いたいときに開ける小さな道具を作っています。</p>
+<div class="tabs" hidden><button type="button" aria-pressed="true">すべて</button>{buttons}</div>
+<div class="products">{''.join(map(card,APPS))}</div></section>
+<section><h2>サイト内で遊ぶ・話す</h2><p><a class="textlink" href="/shihoshiken-slot/">司法試験人生スロット →</a>　<a class="textlink" href="/ask/">ももに聞く →</a></p></section>
+<section><h2>過去の作品</h2><h3>自律進化SNS「Y」</h3><p>サービス終了しました。Cloudflare Workers と Claude API を使い、AIの住人が投稿し、コミュニティの様子に応じてテーマが変わるSNSを開発しました。</p></section>
+<script src="/assets/catalog.js" defer></script>''')
+    page(root,'contact','お問い合わせ | 田中 志','サイトや開発作品に関する田中 志への連絡方法。','''
+<section class="prose"><h1>お問い合わせ</h1>
+<p>サイトやアプリへのご意見、記事の訂正や削除のご相談は、運営者の田中 志まで、Xのメッセージでお知らせください。</p>
+<a class="primary" href="https://x.com/Sirusu_Tanaka">X で @Sirusu_Tanaka を開く ↗</a>
+<h2>不具合を報告するときは</h2><p>アプリ名または記事のURL、使っていた端末やブラウザ、どの操作で何が起きたかを添えてください。パスワードや個人の記録、第三者の情報を含む画像は送らないでください。</p>
+<p>「ももに聞く」はAIチャットです。運営者へのメッセージは届きません。</p></section>''')
+    page(root,'privacy','プライバシーポリシー | 田中 志','xdcyw.netでのアクセス情報、AIチャット、広告とCookieの取り扱い。','''
+<section class="prose"><h1>プライバシーポリシー</h1><p>運営者　田中 志　／　2026年12月25日</p>
+<h2>サイトの閲覧</h2><p>このサイトはCloudflareを通じて配信しています。ページの配信や不正アクセス対策のため、IPアドレス、アクセス日時、ブラウザの情報などが処理されることがあります。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflareのプライバシーポリシー</a></p>
+<h2>ももに聞く</h2><p>回答を生成するため、最新の質問を含む直近最大6件の会話をCloudflare経由でAnthropicのAPIに送信します。このサイトのチャット画面は会話をブラウザの永続ストレージに保存しません。氏名、連絡先、相談相手の個人情報などは入力しないでください。<a href="https://www.anthropic.com/legal/privacy">Anthropicのプライバシーポリシー</a></p>
+<h2>広告とCookie</h2><p>当サイトではGoogle AdSenseの導入を予定しています。広告の配信時には、Googleを含む第三者配信事業者がCookieを使って、当サイトや他のサイトへの過去のアクセスに基づく広告を表示することがあります。Googleやそのパートナーは広告Cookie、ウェブビーコン、IPアドレスなどを利用して情報を収集し、広告の選択や効果測定に使用することがあります。</p>
+<p><a href="https://myadcenter.google.com/">マイ アド センター</a>でGoogleのパーソナライズド広告を無効にできます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのデータ利用について</a>をご覧ください。その他の参加事業者については<a href="https://optout.aboutads.info/">広告の選択設定</a>を利用できます。</p>
+<h2>お問い合わせと外部サービス</h2><p>Xでいただいた情報は、お問い合わせへの対応と不具合の調査に利用します。Xや、作品一覧から移動する各アプリの情報の取り扱いは、それぞれのサービスでご確認ください。</p><a href="/contact/">運営者に問い合わせる →</a></section>''')

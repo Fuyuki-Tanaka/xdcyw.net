@@ -1,0 +1,15 @@
+<svg class="app-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Scale">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="#1a1a1a"/>
+        <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="32" y1="13" x2="32" y2="46.5"/>
+          <line x1="16" y1="19.5" x2="48" y2="19.5"/>
+          <line x1="16" y1="19.5" x2="12.5" y2="26.75"/>
+          <line x1="16" y1="19.5" x2="19.5" y2="26.75"/>
+          <path d="M12.5 26.75 Q16 32.75 19.5 26.75"/>
+          <line x1="48" y1="19.5" x2="44.5" y2="26.75"/>
+          <line x1="48" y1="19.5" x2="51.5" y2="26.75"/>
+          <path d="M44.5 26.75 Q48 32.75 51.5 26.75"/>
+          <path d="M26.5 50 L37.5 50 L36 46.5 L28 46.5 Z" fill="#ffffff" stroke="none"/>
+        </g>
+        <circle cx="32" cy="13" r="2" fill="#ffffff"/>
+      </svg>

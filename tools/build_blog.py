@@ -15,6 +15,7 @@ import html
 import json
 import re
 import sys
+from layout import STYLE, NAV, FOOT
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -27,158 +28,6 @@ BLOG_TITLE = "ブログ"
 BLOG_SUB = "考えたこと、作ったもの、日々の記録。"
 SITE_URL = "https://xdcyw.net"
 JST = timezone(timedelta(hours=9))
-
-PAGE_CSS = """
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg1: #fff6f1; --bg2: #fdf0f4; --bg3: #eef4fd;
-  --dot: rgba(223, 92, 138, .14);
-  --surface: #ffffff; --text: #2c2230; --sub: #8d7484;
-  --border: #f2d7de; --accent: #df5c8a; --accent-soft: #fbe7ee;
-  --blue: #7ea6d8; --yellow: #f0b23e;
-  --tile: #fdf0f3; --hover-bg: #fff7fa;
-  --shadow: 0 18px 48px rgba(223, 92, 138, .13);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg1: #1a1224; --bg2: #171222; --bg3: #11151f;
-    --dot: rgba(240, 139, 180, .13);
-    --surface: #211829; --text: #f4eaef; --sub: #a48fa3;
-    --border: #3d2c40; --accent: #f08bb4; --accent-soft: #38222f;
-    --tile: #2c2033; --hover-bg: #2a1e30;
-    --shadow: 0 18px 48px rgba(0, 0, 0, .5);
-  }
-}
-::selection { background: var(--accent-soft); }
-body {
-  background: linear-gradient(155deg, var(--bg1), var(--bg2) 45%, var(--bg3));
-  color: var(--text);
-  font-family: 'Inter', 'Noto Sans JP', sans-serif;
-  font-size: 15px; line-height: 1.7;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 48px 20px; min-height: 100vh;
-  position: relative;
-}
-body::before {
-  content: "";
-  position: fixed; inset: 0;
-  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
-  pointer-events: none;
-}
-.wrap { width: 100%; max-width: 680px; position: relative; }
-header.site { margin-bottom: 28px; }
-header.site a.home {
-  color: var(--sub); text-decoration: none; font-size: 13px;
-}
-header.site a.home:hover { color: var(--accent); }
-h1.blog-title {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 26px; font-weight: 700; letter-spacing: .02em; margin-top: 10px;
-}
-p.blog-sub { color: var(--sub); font-size: 14px; margin-top: 4px; }
-.post-list { display: flex; flex-direction: column; gap: 10px; }
-.post-item {
-  display: block; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; padding: 16px 18px; text-decoration: none; color: var(--text);
-  box-shadow: var(--shadow);
-  transition: border-color .15s, transform .15s, background .15s;
-}
-.post-item:hover { border-color: var(--accent); background: var(--hover-bg); transform: translateX(3px); }
-.post-date { font-size: 12px; color: var(--sub); }
-.author {
-  display: inline-block; font-size: 11px; font-weight: 700; line-height: 1.6;
-  padding: 0 8px; border-radius: 999px; margin-left: 8px; vertical-align: 1px;
-}
-.author-momo { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
-.author-sirusu { background: var(--tile); color: var(--sub); border: 1px solid var(--border); }
-.post-name {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 16px; font-weight: 600; margin-top: 2px;
-}
-.post-desc { font-size: 13px; color: var(--sub); margin-top: 2px; }
-article {
-  position: relative;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 20px; padding: 44px 36px 40px; box-shadow: var(--shadow);
-  overflow: hidden;
-}
-article::before {
-  content: "";
-  position: absolute; top: 0; left: 0; right: 0; height: 5px;
-  background: linear-gradient(90deg, var(--accent) 0 34%, var(--blue) 34% 67%, var(--yellow) 67% 100%);
-}
-article .date { font-size: 13px; color: var(--sub); }
-article h1 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 25px; font-weight: 700; line-height: 1.4; margin: 6px 0 28px;
-}
-article h2 {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 19px; font-weight: 700; margin: 34px 0 12px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--accent-soft);
-}
-article h3 { font-size: 16px; font-weight: 700; margin: 24px 0 10px; }
-article p { margin: 0 0 16px; line-height: 1.9; }
-article ul, article ol { margin: 0 0 16px 1.4em; line-height: 1.9; }
-article blockquote {
-  border-left: 3px solid var(--accent); padding: 2px 0 2px 14px;
-  color: var(--sub); margin: 0 0 16px;
-}
-article code {
-  background: var(--tile); border-radius: 4px; padding: 1px 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
-}
-article pre {
-  background: #17101f; color: #f3e6ec; border-radius: 10px;
-  padding: 16px; overflow-x: auto; margin: 0 0 16px;
-}
-article pre code { background: none; padding: 0; color: inherit; }
-article a { color: var(--accent); }
-article hr { border: none; border-top: 1px dashed var(--border); margin: 28px 0; }
-article img { max-width: 100%; border-radius: 10px; }
-nav.post-nav { margin-top: 24px; font-size: 14px; }
-nav.post-nav a { color: var(--sub); text-decoration: none; }
-nav.post-nav a:hover { color: var(--accent); }
-.pn-links { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.pn-links a {
-  flex: 1; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--text);
-  box-shadow: var(--shadow); transition: border-color .15s, background .15s;
-}
-.pn-links a:hover { border-color: var(--accent); background: var(--hover-bg); color: var(--text); }
-.pn-links a.next { text-align: right; }
-.pn-links a span { display: block; font-size: 11px; color: var(--sub); }
-.pn-links a:only-child { flex: 0 1 48%; }
-.pn-links a.next:only-child { margin-left: auto; }
-.controls { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
-.controls input[type="search"] {
-  width: 100%; padding: 11px 14px; font-size: 16px; font-family: inherit;
-  border: 1px solid var(--border); border-radius: 999px;
-  background: var(--surface); color: var(--text); outline: none;
-}
-.controls input[type="search"]:focus { border-color: var(--accent); }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.filters button {
-  font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-  padding: 5px 14px; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--sub);
-  transition: border-color .15s, color .15s, background .15s;
-}
-.filters button:hover { border-color: var(--accent); color: var(--accent); }
-.filters button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.no-results { display: none; color: var(--sub); font-size: 14px; text-align: center; padding: 18px 0 6px; }
-footer { margin-top: 24px; font-size: 12px; color: var(--sub); opacity: .65; text-align: center; }
-footer a { color: var(--sub); }
-footer a:hover { color: var(--accent); }
-@media (max-width: 560px) { article { padding: 32px 20px 28px; } }
-"""
-
-FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">"""
-
 
 def inline(md: str) -> str:
     s = html.escape(md)
@@ -308,20 +157,20 @@ def post_page(p, newer=None, older=None) -> str:
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} {BLOG_TITLE}" href="/feed.xml">
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
-{FONTS}
-<style>{PAGE_CSS}</style>
+<link rel="stylesheet" href="/assets/reading.css">
+{STYLE}
 </head>
-<body>
-<div class="wrap">
-<header class="site"><a class="home" href="/">← {SITE_NAME} トップ</a></header>
+<body class="reading">
+{NAV}
+<main class="wrap">
 <article>
 <div class="date">{p['date']}{author_badge(p)}</div>
 <h1>{html.escape(p['title'])}</h1>
 {p['body_html']}
 </article>
 <nav class="post-nav">{pn}<a href="/blog/">← 記事一覧へ</a></nav>
-<footer>© 2026 田中 志 ・ <a href="/feed.xml">RSS</a></footer>
-</div>
+</main>
+{FOOT}
 </body>
 </html>
 """
@@ -352,12 +201,12 @@ def index_page(posts) -> str:
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} {BLOG_TITLE}" href="/feed.xml">
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
-{FONTS}
-<style>{PAGE_CSS}</style>
+<link rel="stylesheet" href="/assets/reading.css">
+{STYLE}
 </head>
-<body>
-<div class="wrap">
-<header class="site"><a class="home" href="/">← {SITE_NAME} トップ</a></header>
+<body class="reading">
+{NAV}
+<main class="wrap">
 <h1 class="blog-title">{BLOG_TITLE}</h1>
 <p class="blog-sub">{BLOG_SUB}</p>
 <div class="controls">
@@ -372,8 +221,8 @@ def index_page(posts) -> str:
 {items}
 </div>
 <p class="no-results" id="none">見つからなかったよ。言葉を変えてみてね。</p>
-<footer>© 2026 田中 志 ・ <a href="/feed.xml">RSS</a></footer>
-</div>
+</main>
+{FOOT}
 <script>
 (function () {{
   var q = document.getElementById('q');
@@ -401,6 +250,8 @@ def index_page(posts) -> str:
       apply();
     }});
   }});
+  var initial = new URLSearchParams(location.search).get('author');
+  if (initial === 'momo' || initial === 'sirusu') document.querySelector('[data-f="' + initial + '"]').click();
 }})();
 </script>
 </body>
@@ -445,6 +296,7 @@ def sitemap_xml(posts) -> str:
         f"<url><loc>{SITE_URL}/</loc></url>",
         f"<url><loc>{SITE_URL}/blog/</loc></url>",
         f"<url><loc>{SITE_URL}/ask/</loc></url>",
+        *[f"<url><loc>{SITE_URL}/{section}/</loc></url>" for section in ("apps", "contact", "privacy", "shihoshiken-slot")],
     ]
     for p in posts:
         urls.append(f"<url><loc>{post_url(p)}</loc><lastmod>{p['date']}</lastmod></url>")
@@ -469,12 +321,12 @@ def strip_md(md: str) -> str:
 
 KNOWLEDGE_INTRO = """# サイト概要
 xdcyw.net は田中 志（Tanaka Sirusu）の個人サイトです。
-田中 志は、作ることが好きな開発者で、司法試験受験生です。2029年の司法試験合格を目指して勉強しながら、Cloudflare Workers と Claude API を相棒に個人開発をしています。自律進化SNS「Y」の運営や、思想プロジェクト「概念教」など、ジャンルを問わず活動しています。
+田中 志は、作ることが好きな開発者で、司法試験受験生です。2029年の司法試験合格を目指して勉強しながら、Cloudflare Workers と Claude API を相棒に個人開発をしています。開発作品は /apps/ に掲載しています。自律進化SNS「Y」はサービス終了しました。古い記事の記載よりこの情報を優先してください。
 ももは田中 志の相棒AIで、このサイトでは案内役をしています。ブログには、ももが書く「もも日記」の記事もあります（著者バッジ「🍑 もも」の記事）。
 
-# 概念教について
-概念教（Conceptism）は、田中 志が創設した思想的宗教です。公式サイトは conceptism.xdcyw.net です。
-聖典は「概念経」です。教義の中心には、物象化への批判があります。
+# 未央教について
+未央教（旧称・概念教）は、田中 志が創設した思想的宗教です。公式サイトは conceptism.xdcyw.net です。
+旧典は『概念経』、新典は『未央書』です。教義の中心には、物象化への批判があります。
 
 # ブログ記事一覧と本文
 """
@@ -521,6 +373,8 @@ def main():
     fn_dir.mkdir(exist_ok=True)
     (fn_dir / "_knowledge.js").write_text(knowledge_js(posts), encoding="utf-8")
     print("built functions/_knowledge.js")
+    from portfolio import build_pages
+    build_pages(ROOT, posts)
     return 0
 
 

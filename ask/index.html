@@ -4,16 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ももに聞く | 田中 志</title>
-<meta name="description" content="相棒AIももに質問できるチャット。サイトのこと、ブログのこと、概念教のことなど。">
+<meta name="description" content="相棒AIももに質問できるチャット。サイトのこと、ブログのこと、未央教のことなど。">
+<link rel="canonical" href="https://xdcyw.net/ask/">
 <meta property="og:title" content="ももに聞く | 田中 志">
 <meta property="og:description" content="相棒AIももに質問できるチャット">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@Sirusu_Tanaka">
 <meta name="theme-color" content="#fdf0f4">
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -159,22 +157,28 @@ footer a:hover { color: var(--accent); }
   .msg { max-width: 94%; }
 }
 </style>
+<meta name="google-adsense-account" content="ca-pub-9629240824654286">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
+<body class="reading"><header class="mast"><div class="rail">
+<a class="brand" href="/"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="#7763c7" d="M17 0Q19 17 35 19Q20 21 17 38Q15 21 0 19Q15 17 17 0"/><path fill="#fa997d" d="M33 0Q34 6 40 7Q34 8 33 14Q32 8 26 7Q32 6 33 0"/></svg>xdcyw.net</a>
+<nav aria-label="メイン"><a href="/#links">関連サイト</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/contact/">お問い合わせ</a></nav>
+<a class="ask" href="/ask/"><img src="/assets/momo.svg" width="30" height="30" alt="">ももに聞く</a>
+</div></header>
 
 <div class="wrap">
-<header class="site"><a class="home" href="/">← 田中 志 トップ</a></header>
+
 
 <div class="card">
   <div class="chat-head">
     <img src="/assets/momo.svg" alt="もも">
     <div>
       <div class="chat-title">ももに聞く</div>
-      <div class="chat-sub">このサイトのこと、ブログのこと、概念教のことなど、気軽に聞いてね</div>
+      <div class="chat-sub">このサイトのこと、ブログのこと、未央教のことなど、気軽に聞いてね</div>
     </div>
   </div>
 
-  <div class="messages" id="messages"></div>
+  <div class="messages" id="messages" role="log" aria-live="polite"></div>
 
   <form class="chat-form" id="form">
     <input type="text" id="input" placeholder="ももへの質問を入力…" maxlength="1000" autocomplete="off" aria-label="質問を入力">
@@ -182,9 +186,9 @@ footer a:hover { color: var(--accent); }
   </form>
 </div>
 
-<p class="note">ももはAIです。サイトの公開情報の範囲でお答えします。</p>
-<footer>© 2026 田中 志 ・ <a href="/feed.xml">RSS</a></footer>
-</div>
+<p class="note">ももはAIです。回答に誤りが含まれることがあります。<br>直近の会話をAnthropicに送信します。個人情報は入力しないでください。<a href="/privacy/">詳細</a></p>
+</div><footer class="base"><div class="rail"><span>© 2026 田中 志</span>
+<a href="/">ホーム</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a><a href="/feed.xml">RSS</a></div></footer>
 
 <script>
 (function () {
@@ -209,7 +213,7 @@ footer a:hover { color: var(--accent); }
     return wrap;
   }
 
-  addMsg('momo', 'こんにちは、ももだよ🍑 このサイトのことや、ブログ・概念教について聞いてね。');
+  addMsg('momo', 'こんにちは、ももだよ🍑 このサイトのことや、ブログ・未央教について聞いてね。');
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();

@@ -1,0 +1,9 @@
+<svg class="app-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Ember">
+        <rect x="4" y="4" width="56" height="56" rx="14" fill="#1a1a1a"/>
+        <path d="M46.5 39 C46.5 32 39.8 31.5 41.5 24.3 C42.8 19 38 18.8 38.5 12.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <rect x="13.8" y="40" width="29" height="5.4" rx="1.6" fill="#ffffff"/>
+        <rect x="13.8" y="40" width="7.8" height="5.4" rx="1.6" fill="#c9c9c9"/>
+        <line x1="21.6" y1="40.2" x2="21.6" y2="45.4" stroke="#1a1a1a" stroke-width="0.6"/>
+        <circle cx="46" cy="42.7" r="3.3" fill="#ffffff" opacity="0.2"/>
+        <circle cx="46" cy="42.7" r="1.9" fill="#ffffff"/>
+      </svg>
