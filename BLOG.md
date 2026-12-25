@@ -31,24 +31,22 @@ python3 tools/build_blog.py
 `python3 tools/build_blog.py` は記事 HTML のほかに、次も生成する（手で編集しないこと）。
 
 - `feed.xml` — ブログの RSS 2.0 フィード（全記事）
-- `sitemap.xml` — トップ・ブログ一覧・ももに聞く・全記事のサイトマップ
+- `sitemap.xml` — トップ・ブログ一覧・サイト内検索・全記事のサイトマップ
 - `functions/_knowledge.js` — 「ももに聞く」チャット用のサイト知識
   （サイト概要・未央教の基礎・全記事の概要と本文。最大 45,000 字）
 
 生成物は記事と一緒にコミット・プッシュする。
 
-## 「ももに聞く」チャット（/ask/）
+## サイト内検索（/ask/）
 
-- フロントエンド: `ask/index.html`（静的ページ）
+記事のタイトルと概要、アプリの説明を静的に生成し、ブラウザ内で検索します。API キーは不要です。
+
+## 旧チャット（休止中）
+
+- 現在、旧APIを呼ぶ画面はありません。
 - バックエンド: `functions/api/chat.js`（Cloudflare Pages Functions）
   - Anthropic API（claude-haiku-4-5）へ中継する。知識は `functions/_knowledge.js` の範囲のみ。
   - Origin / Referer が xdcyw.net 系か *.pages.dev 以外のリクエストは 403。
-- **有効化の手順**: Cloudflare ダッシュボード → Pages → xdcyw.net のプロジェクト →
-  Settings → Environment variables で、環境変数 `ANTHROPIC_API_KEY` に
-  Anthropic の API キーを設定し、再デプロイする。
-  未設定の間は API が 503（not_configured）を返し、チャット画面には
-  「準備中」のメッセージが表示される。
-
 ## 対応している Markdown 記法
 
 見出し（`##` / `###`）、段落、太字、斜体、インラインコード、コードブロック、
@@ -59,4 +57,4 @@ python3 tools/build_blog.py
 - `tools/layout.py` がナビゲーション、共通フッター、AdSense の確認用メタタグを定義します。
 - `tools/portfolio.py` がトップ、作品一覧、連絡先とプライバシーのページを生成します。掲載する作品は APPS で管理します。
 - `python3 -B tools/build_blog.py` 実行後、記事とあわせてこれらのページの変更も確認します。
-- チャットとゲームは独立した HTML です。共通部分の変更時にはこちらも確認します。
+- ゲームは独立した HTML です。共通部分の変更時にはこちらも確認します。

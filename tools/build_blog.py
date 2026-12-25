@@ -163,6 +163,7 @@ def post_page(p, newer=None, older=None) -> str:
 <body class="reading">
 {NAV}
 <main class="wrap">
+{'<aside class="note">この記事は公開当時の記録です。現在、AIチャットは休止中です。<a href="/ask/">サイト内検索へ →</a></aside>' if p['slug']=='momo-ni-kiku' else ''}
 <article>
 <div class="date">{p['date']}{author_badge(p)}</div>
 <h1>{html.escape(p['title'])}</h1>

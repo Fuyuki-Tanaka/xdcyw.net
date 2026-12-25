@@ -3,7 +3,7 @@ STYLE = META + '\n<link rel="stylesheet" href="/assets/site.css">'
 NAV = """<header class="mast"><div class="rail">
 <a class="brand" href="/"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="#7763c7" d="M17 0Q19 17 35 19Q20 21 17 38Q15 21 0 19Q15 17 17 0"/><path fill="#fa997d" d="M33 0Q34 6 40 7Q34 8 33 14Q32 8 26 7Q32 6 33 0"/></svg>xdcyw.net</a>
 <nav aria-label="メイン"><a href="/#links">関連サイト</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/contact/">お問い合わせ</a></nav>
-<a class="ask" href="/ask/"><img src="/assets/momo.svg" width="30" height="30" alt="">ももに聞く</a>
+<a class="ask" href="/ask/"><img src="/assets/momo.svg" width="30" height="30" alt="">サイト内検索</a>
 </div></header>"""
 FOOT = """<footer class="base"><div class="rail"><span>© 2026 田中 志</span>
 <a href="/">ホーム</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a><a href="/feed.xml">RSS</a></div></footer>"""

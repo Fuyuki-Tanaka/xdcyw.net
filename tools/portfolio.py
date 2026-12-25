@@ -3,6 +3,7 @@ from html import escape
 from layout import NAV, FOOT, STYLE
 
 APPS = [
+ ('tanto','短答ノート','学習・メモ','司法試験・予備試験の短答7科目に対応。手元の過去問を解いて○・△・×で記録し、翌日に復習する問題を確認できます。'),
  ('scale','Scale','学習・メモ','司法試験の勉強時間を科目ごとに計測。過去問の進み具合と、科目の偏りを振り返れます。'),
  ('aporia','Aporia','学習・メモ','ひとつの主張から始めて、前提や反例をAIと探る。ソクラテスの問答をもとにした対話アプリです。'),
  ('hypomnema','Hypomnema','学習・メモ','スマホで書いて、そのまま整えるノート。見たまま編集し、Markdownで持ち出せます。'),
@@ -18,10 +19,12 @@ APPS = [
  ('shift','Shift','複数性','今、誰が表に出ているかを記録し、交代したときに伝えたいことを残せます。'),
  ('plurality','Plurality Pro','複数性','MosaicとShiftの機能を一つにまとめ、日誌や統計、端末間の同期に対応したアプリです。'),
 ]
+def app_url(key):
+    return 'https://plurality-pro.pages.dev/' if key=='plurality' else f'https://{key}.xdcyw.net/'
+
 def card(app):
     key,name,group,desc=app
-    domain='plurality-pro.pages.dev' if key=='plurality' else key+'.xdcyw.net'
-    return f'''<a class="product" href="https://{domain}/" data-group="{group}">
+    return f'''<a class="product" href="{app_url(key)}" data-group="{group}">
 <img src="/assets/icons/{key}.svg" width="52" height="52" alt="">
 <span><b>{name}</b><small>{group}</small></span><i>↗</i><p>{desc}</p></a>'''
 
@@ -76,15 +79,15 @@ def build_pages(root, posts):
 <div class="products">{''.join(map(card,APPS[:3]))}</div></section>
 <section class="bio"><img src="/assets/momo.svg" width="92" height="92" alt="ピンク髪のもも"><div><h2>このサイトと、ももについて</h2>
 <p>司法試験の勉強で使うタイマーから、眠る前に言葉を水に流す道具まで。自分の生活の中で欲しくなったものを、Ataraxia Works の名前で作っています。</p>
-<p>ももはこのサイトの案内役を務めるAIです。私が書く随筆と、ももが日々の出来事を綴る日記は、著者を分けて掲載しています。</p>
-<a class="textlink" href="/blog/2026-10-30-momo-ni-kiku/">ももの回答の仕組みを読む →</a>　<a class="textlink" href="/ask/">ももに聞く →</a></div></section>''')
+<p>ももは、ピンク髪の相棒AIです。私が書く随筆と、ももが日々の出来事を綴る日記は、著者を分けて掲載しています。</p>
+<a class="textlink" href="/blog/2026-10-30-momo-ni-kiku/">以前のチャットの仕組みを読む →</a>　<a class="textlink" href="/ask/">サイト内検索 →</a></div></section>''')
     buttons=''.join(f'<button type="button" aria-pressed="false">{x}</button>' for x in dict.fromkeys(a[2] for a in APPS))
     page(root,'apps','Ataraxia Works | 田中 志','田中 志の開発作品。法律の勉強、記録、暮らしのためのアプリを用途別に紹介します。',f'''
 <section class="catalog" id="works"><div class="eyebrow">開発作品</div><h1>Ataraxia Works</h1>
 <p>勉強や暮らしの中で、使いたいときに開ける小さな道具を作っています。</p>
 <div class="tabs" hidden><button type="button" aria-pressed="true">すべて</button>{buttons}</div>
 <div class="products">{''.join(map(card,APPS))}</div></section>
-<section><h2>サイト内で遊ぶ・話す</h2><p><a class="textlink" href="/shihoshiken-slot/">司法試験人生スロット →</a>　<a class="textlink" href="/ask/">ももに聞く →</a></p></section>
+<section><h2>サイト内のツール</h2><p><a class="textlink" href="/shihoshiken-slot/">司法試験人生スロット →</a>　<a class="textlink" href="/ask/">サイト内検索 →</a></p></section>
 <section><h2>過去の作品</h2><h3>自律進化SNS「Y」</h3><p>サービス終了しました。Cloudflare Workers と Claude API を使い、AIの住人が投稿し、コミュニティの様子に応じてテーマが変わるSNSを開発しました。</p></section>
 <script src="/assets/catalog.js" defer></script>''')
     page(root,'contact','お問い合わせ | 田中 志','サイトや開発作品に関する田中 志への連絡方法。','''
@@ -92,11 +95,29 @@ def build_pages(root, posts):
 <p>サイトやアプリへのご意見、記事の訂正や削除のご相談は、運営者の田中 志まで、Xのメッセージでお知らせください。</p>
 <a class="primary" href="https://x.com/Sirusu_Tanaka">X で @Sirusu_Tanaka を開く ↗</a>
 <h2>不具合を報告するときは</h2><p>アプリ名または記事のURL、使っていた端末やブラウザ、どの操作で何が起きたかを添えてください。パスワードや個人の記録、第三者の情報を含む画像は送らないでください。</p>
-<p>「ももに聞く」はAIチャットです。運営者へのメッセージは届きません。</p></section>''')
-    page(root,'privacy','プライバシーポリシー | 田中 志','xdcyw.netでのアクセス情報、AIチャット、広告とCookieの取り扱い。','''
+<p>サイト内検索に入力した内容は運営者には届きません。</p></section>''')
+    page(root,'privacy','プライバシーポリシー | 田中 志','xdcyw.netでのアクセス情報、サイト内検索、広告とCookieの取り扱い。','''
 <section class="prose"><h1>プライバシーポリシー</h1><p>運営者　田中 志　／　2026年12月25日</p>
 <h2>サイトの閲覧</h2><p>このサイトはCloudflareを通じて配信しています。ページの配信や不正アクセス対策のため、IPアドレス、アクセス日時、ブラウザの情報などが処理されることがあります。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflareのプライバシーポリシー</a></p>
-<h2>ももに聞く</h2><p>回答を生成するため、最新の質問を含む直近最大6件の会話をCloudflare経由でAnthropicのAPIに送信します。このサイトのチャット画面は会話をブラウザの永続ストレージに保存しません。氏名、連絡先、相談相手の個人情報などは入力しないでください。<a href="https://www.anthropic.com/legal/privacy">Anthropicのプライバシーポリシー</a></p>
+<h2>サイト内検索</h2><p>検索はお使いのブラウザ内で行います。入力した検索語は、検索機能からサーバーや外部AIに送信されません。</p>
 <h2>広告とCookie</h2><p>当サイトではGoogle AdSenseの導入を予定しています。広告の配信時には、Googleを含む第三者配信事業者がCookieを使って、当サイトや他のサイトへの過去のアクセスに基づく広告を表示することがあります。Googleやそのパートナーは広告Cookie、ウェブビーコン、IPアドレスなどを利用して情報を収集し、広告の選択や効果測定に使用することがあります。</p>
 <p><a href="https://myadcenter.google.com/">マイ アド センター</a>でGoogleのパーソナライズド広告を無効にできます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのデータ利用について</a>をご覧ください。その他の参加事業者については<a href="https://optout.aboutads.info/">広告の選択設定</a>を利用できます。</p>
 <h2>お問い合わせと外部サービス</h2><p>Xでいただいた情報は、お問い合わせへの対応と不具合の調査に利用します。Xや、作品一覧から移動する各アプリの情報の取り扱いは、それぞれのサービスでご確認ください。</p><a href="/contact/">運営者に問い合わせる →</a></section>''')
+    results = [
+        ('/shihoshiken-slot/','司法試験人生スロット','ゲーム','大学から司法修習までの法曹人生をリールで決めるゲーム。'),
+        ('https://conceptism.xdcyw.net/','未央教','関連サイト','旧・概念教。概念経と未央書を読む。'),
+    ]
+    for key,name,group,desc in APPS:
+        results.append((app_url(key),name,group,desc))
+    for post in posts:
+        author='もも' if post['author']=='momo' else '田中 志'
+        results.append((f"/blog/{post['date']}-{post['slug']}/",post['title'],author+'　'+post['date'],post['description']))
+    rows=''.join(f'<a class="line" href="{escape(url)}"><small>{escape(label)}</small><b>{escape(name)}</b><p>{escape(desc)}</p><i>→</i></a>\n' for url,name,label,desc in results)
+    page(root,'ask','サイト内検索 | 田中 志','アプリ、関連サイト、ブログ記事のタイトルや概要から探せます。',f'''
+<section class="prose"><h1>サイト内検索</h1>
+<p>「ももに聞く」は休止中です。こちらで作品やブログの記事を探せます。</p>
+<label hidden class="lookup">作品名・記事タイトル・概要から検索
+<input type="search" id="lookup" placeholder="短答、哲学、もも日記など" autocomplete="off"></label>
+<noscript>この下の一覧からお選びください。</noscript>
+<div id="count" role="status"></div><div id="results">{rows}</div></section>
+<script defer src="/assets/search.js"></script>''')

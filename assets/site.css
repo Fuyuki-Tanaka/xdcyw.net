@@ -149,3 +149,6 @@ footer.base{padding-top:44px}
 .hero .eyebrow,.actions .textlink{color:#6049b6}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.lookup{margin:24px 0 12px;display:block;font-size:14px;color:var(--sub)}
+.lookup input{display:block;margin:8px 0;width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+#count{font-size:14px;color:var(--sub);margin-bottom:12px}
