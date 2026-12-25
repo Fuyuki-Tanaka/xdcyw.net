@@ -18,9 +18,12 @@ APPS = [
  ('mosaic','Mosaic','複数性','人格ごとに日々の出来事や気持ちを記録。写真やカレンダーから過去の記録をたどれます。'),
  ('shift','Shift','複数性','今、誰が表に出ているかを記録し、交代したときに伝えたいことを残せます。'),
  ('plurality','Plurality Pro','複数性','MosaicとShiftの機能を一つにまとめ、日誌や統計、端末間の同期に対応したアプリです。'),
+ ('policheck','PoliCheck','法務・点検','プライバシーポリシーが個人情報保護法に沿っているかを一次点検するAIエージェント。関連条文を参照し、リスクの観点と根拠を構造化して返します。'),
 ]
 def app_url(key):
-    return 'https://plurality-pro.pages.dev/' if key=='plurality' else f'https://{key}.xdcyw.net/'
+    if key=='plurality': return 'https://plurality-pro.pages.dev/'
+    if key=='policheck': return 'https://policheck.onrender.com/'
+    return f'https://{key}.xdcyw.net/'
 
 def card(app):
     key,name,group,desc=app
@@ -96,7 +99,7 @@ def build_pages(root, posts):
 <h2>プロフィール</h2>
 <p>作ることが好きな個人開発者で、司法試験受験生です。2029年の司法試験合格を目指して勉強しながら、自分の生活の中で欲しくなった小さな道具を、Ataraxia Works の名前で開発・公開しています。関心は法律、哲学、政治思想。ブログでは、運営者が書く随筆と、相棒AIのももが書く日記を、著者を分けて掲載しています。</p>
 <h2>作っているもの</h2>
-<p>司法試験の勉強を記録するアプリ（短答ノート、Scale）、AIと問答するアプリ（Aporia）、人格ごとの記録アプリ（Plurality Pro）など、15の作品を<a href="/apps/">アプリ一覧</a>で公開しています。開発には主に Cloudflare Workers と Claude API を使っています。過去の作品として、AIの住人が投稿する自律進化SNS「Y」（サービス終了）があります。</p>
+<p>司法試験の勉強を記録するアプリ（短答ノート、Scale）、AIと問答するアプリ（Aporia）、人格ごとの記録アプリ（Plurality Pro）など、16の作品を<a href="/apps/">アプリ一覧</a>で公開しています。開発には主に Cloudflare Workers と Claude API を使っています。過去の作品として、AIの住人が投稿する自律進化SNS「Y」（サービス終了）があります。</p>
 <h2>このサイトについて</h2>
 <p>このサイトは静的なHTMLで構成され、Cloudflareを通じて配信しています。記事の執筆やサイトの更新には、相棒AIのももが協力しています。広告とアフィリエイトの取り扱いは<a href="/privacy/">プライバシーポリシー</a>にまとめています。</p>
 <h2>連絡先</h2>
