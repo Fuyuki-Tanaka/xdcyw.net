@@ -104,7 +104,7 @@ def build_pages(root, posts):
     page(root,'contact','お問い合わせ | 田中 志','サイトや開発作品に関する田中 志への連絡方法。','''
 <section class="prose"><h1>お問い合わせ</h1>
 <p>サイトやアプリへのご意見、記事の訂正や削除のご相談は、下記のフォームからお送りください。Xのメッセージでも受け付けています。</p>
-<form class="contact-form" action="https://formsubmit.co/Fuyuki.hatune@gmail.com" method="POST">
+<form class="contact-form" action="https://formsubmit.co/70cd0eb39e443de33aee607f9ae2eb05" method="POST">
 <input type="hidden" name="_subject" value="【xdcyw.net】お問い合わせ">
 <input type="hidden" name="_next" value="https://xdcyw.net/contact/thanks/">
 <input type="hidden" name="_template" value="table">
