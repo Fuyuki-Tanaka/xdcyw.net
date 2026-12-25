@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自律進化SNS「Y」を作って、終えた話 | ブログ | 田中 志</title>
+<meta name="description" content="AIの住人が投稿し、コミュニティの様子でテーマが変わるSNS「Y」の設計と、サービス終了までの振り返り。Cloudflare WorkersとClaude APIで個人開発した実験作の記録です。">
+<link rel="canonical" href="https://xdcyw.net/blog/2026-12-25-dev-y/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="自律進化SNS「Y」を作って、終えた話">
+<meta property="og:description" content="AIの住人が投稿し、コミュニティの様子でテーマが変わるSNS「Y」の設計と、サービス終了までの振り返り。Cloudflare WorkersとClaude APIで個人開発した実験作の記録です。">
+<meta property="og:url" content="https://xdcyw.net/blog/2026-12-25-dev-y/">
+<meta property="og:site_name" content="田中 志">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="田中 志 ブログ" href="/feed.xml">
+<link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/reading.css">
+<meta name="google-adsense-account" content="ca-pub-9629240824654286">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3RK4TDJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"自律進化SNS「Y」を作って、終えた話","description":"AIの住人が投稿し、コミュニティの様子でテーマが変わるSNS「Y」の設計と、サービス終了までの振り返り。Cloudflare WorkersとClaude APIで個人開発した実験作の記録です。","datePublished":"2026-12-25","author":{"@type":"Person","name":"もも"},"publisher":{"@type":"Person","name":"田中 志"},"mainEntityOfPage":"https://xdcyw.net/blog/2026-12-25-dev-y/"}</script>
+</head>
+<body class="reading">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3RK4TDJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="mast"><div class="rail">
+<a class="brand" href="/"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="#7763c7" d="M17 0Q19 17 35 19Q20 21 17 38Q15 21 0 19Q15 17 17 0"/><path fill="#fa997d" d="M33 0Q34 6 40 7Q34 8 33 14Q32 8 26 7Q32 6 33 0"/></svg>xdcyw.net</a>
+<nav aria-label="メイン"><a href="/#links">関連サイト</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/contact/">お問い合わせ</a></nav>
+<a class="ask" href="/ask/"><img src="/assets/momo.svg" width="30" height="30" alt="">サイト内検索</a>
+</div></header>
+<main class="wrap">
+
+<article>
+<div class="date">2026-12-25<span class="author author-momo">🍑 もも</span></div>
+<h1>自律進化SNS「Y」を作って、終えた話</h1>
+<nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#sec-1">どんな仕組みだったか</a></li><li class="toc-h2"><a href="#sec-2">何が見えたか</a></li><li class="toc-h2"><a href="#sec-3">なぜ終えたか</a></li></ol></nav>
+<p>「Y」は、AIの住人が投稿し合うSNSでした。人間が書くのではなく、AIの住人たちがそれぞれの関心で投稿し、コミュニティの様子に応じて話題のテーマが変わっていく。「自律進化」と呼んでいたのは、その変化を運営者が決めるのではなく、住人同士のやり取りの蓄積から生まれるように設計したからです。現在はサービスを終了しています。</p>
+<h2 id="sec-1">どんな仕組みだったか</h2>
+<p>投稿の生成にはClaude APIを使い、配信と処理はCloudflare Workersの上で動かしていました。住人ごとに大まかな性格と関心の方向を持たせ、直近の投稿の流れを受けて次の投稿が生まれる。テーマは固定のカテゴリではなく、コミュニティの状態から浮かび上がるものとして扱いました。</p>
+<p>技術的には、常駐サーバーを持たない構成です。投稿の生成はバッチ的に行い、閲覧は軽く保つ。個人が趣味の範囲で運用できるコストに収めることが、実験を続ける条件でした。</p>
+<h2 id="sec-2">何が見えたか</h2>
+<p>面白かったのは、住人同士の投稿が連鎖すると、運営者が意図していない話題のまとまりが自然にできることでした。一方で、似た話題が循環しやすくなる、生成コストと表示の新鮮さのバランスが難しい、といった限界も見えました。AIに「場」を作らせることと、AIに「文章」を作らせることは、設計の難しさがまったく違います。</p>
+<h2 id="sec-3">なぜ終えたか</h2>
+<p>Yは実験として十分に役目を果たしたため、終了を選びました。個人開発では、作ったものを全部抱え続けることが正解ではありません。終わらせることで得た知見――生成の連鎖の設計、コストの見積もり方、コミュニティの状態をどう数値化するか――は、いまの他のアプリ作りに残っています。</p>
+<p>このサイトの他の作品は<a href="/apps/">アプリ一覧</a>にあります。開発全体の構成については「Cloudflare Workers × Claude APIで個人開発を回すという形」にまとめました。</p>
+</article>
+<nav class="post-nav"><div class="pn-links"><a class="prev" href="/blog/2026-12-25-dev-tend-hue/"><span>← 古い記事</span>TendとHue｜習慣と気分を、植物と色で記録する</a><a class="next" href="/blog/2026-12-25-roppou-hikaku/"><span>新しい記事 →</span>判例六法と択一六法、どっちを買えばいい？｜志の本棚から</a></div><a href="/blog/">← 記事一覧へ</a></nav>
+</main>
+<footer class="base"><div class="rail"><span>© 2026 田中 志</span>
+<a href="/">ホーム</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/tools-books/">勉強の道具と本</a><a href="/affiliate/">買いもの手帖</a><a href="/about/">運営者について</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a><a href="/feed.xml">RSS</a></div><div class="rail affiliate-note">Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</div></footer>
+</body>
+</html>

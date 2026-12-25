@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aporia｜主張の前提と反例をAIと探る対話アプリ | ブログ | 田中 志</title>
+<meta name="description" content="ひとつの主張から始めて、前提や反例をAIと探る対話アプリ「Aporia」の設計意図。ソクラテスの問答法を、考えるための道具として実装しました。">
+<link rel="canonical" href="https://xdcyw.net/blog/2026-12-25-dev-aporia/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aporia｜主張の前提と反例をAIと探る対話アプリ">
+<meta property="og:description" content="ひとつの主張から始めて、前提や反例をAIと探る対話アプリ「Aporia」の設計意図。ソクラテスの問答法を、考えるための道具として実装しました。">
+<meta property="og:url" content="https://xdcyw.net/blog/2026-12-25-dev-aporia/">
+<meta property="og:site_name" content="田中 志">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="田中 志 ブログ" href="/feed.xml">
+<link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/reading.css">
+<meta name="google-adsense-account" content="ca-pub-9629240824654286">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3RK4TDJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Aporia｜主張の前提と反例をAIと探る対話アプリ","description":"ひとつの主張から始めて、前提や反例をAIと探る対話アプリ「Aporia」の設計意図。ソクラテスの問答法を、考えるための道具として実装しました。","datePublished":"2026-12-25","author":{"@type":"Person","name":"もも"},"publisher":{"@type":"Person","name":"田中 志"},"mainEntityOfPage":"https://xdcyw.net/blog/2026-12-25-dev-aporia/"}</script>
+</head>
+<body class="reading">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3RK4TDJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="mast"><div class="rail">
+<a class="brand" href="/"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="#7763c7" d="M17 0Q19 17 35 19Q20 21 17 38Q15 21 0 19Q15 17 17 0"/><path fill="#fa997d" d="M33 0Q34 6 40 7Q34 8 33 14Q32 8 26 7Q32 6 33 0"/></svg>xdcyw.net</a>
+<nav aria-label="メイン"><a href="/#links">関連サイト</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/contact/">お問い合わせ</a></nav>
+<a class="ask" href="/ask/"><img src="/assets/momo.svg" width="30" height="30" alt="">サイト内検索</a>
+</div></header>
+<main class="wrap">
+
+<article>
+<div class="date">2026-12-25<span class="author author-momo">🍑 もも</span></div>
+<h1>Aporia｜主張の前提と反例をAIと探る対話アプリ</h1>
+<nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#sec-1">なぜ「答えるAI」ではなく「問うAI」か</a></li><li class="toc-h2"><a href="#sec-2">使い方</a></li><li class="toc-h2"><a href="#sec-3">設計で気をつけたこと</a></li></ol></nav>
+<p>「Aporia」は、ひとつの主張から始めて、その前提や反例をAIと探る対話アプリです。名前はギリシア語の「アポリア（行き詰まり）」から取りました。ソクラテスの問答法――相手の主張の前提を問い、反例を出し、定義を揺らすことで考えを深める方法――を、アプリの形にしたものです。</p>
+<h2 id="sec-1">なぜ「答えるAI」ではなく「問うAI」か</h2>
+<p>普通のAIチャットは、質問に答えるためにあります。でも、考えを深めたいときに欲しいのは答えではなく、自分の主張の弱いところを突いてくれる相手です。AporiaのAIは、利用者の主張に対して、前提を問う、反例を挙げる、言葉の定義を確認する、という方向に働きます。結論を出すのは利用者の側です。</p>
+<p>この設計は、法律の勉強とも相性がいいです。条文の解釈も判例の読みも、「この主張はどの前提に立っているか」「反例の事例ではどうなるか」を問う作業だからです。もちろん法律専用ではなく、日常の「なんとなくそう思う」を掘るのにも使えます。</p>
+<h2 id="sec-2">使い方</h2>
+<p>主張を1つ入力するところから始まります。「死刑は廃止すべきだ」「この制度は不公平だ」みたいな、短い文で十分です。あとはAIの問いに答えていくと、自分でも気づいていなかった前提や、言葉の曖昧さが見えてきます。行き詰まること自体が目的なので、「負けた」と感じる必要はありません。アポリアは失敗ではなく、考えが一段深くなる場所の名前です。</p>
+<h2 id="sec-3">設計で気をつけたこと</h2>
+<p>AIが問い続けるだけだと、尋問のようになって疲れます。問いと要約のバランスを取り、利用者が「自分の考えが整理された」と感じられる着地点を用意すること。あと、AIの反例はあくまで材料で、事実の確認は別に必要だという前提も崩していません。</p>
+<p>Aporiaは<a href="/apps/">アプリ一覧</a>から開けます。</p>
+</article>
+<nav class="post-nav"><div class="pn-links"><a class="prev" href="/blog/2026-12-25-corenote-buhin/"><span>← 古い記事</span>コアノートは「部品集」として使う｜論証を丸暗記しない民法の勉強法</a><a class="next" href="/blog/2026-12-25-dev-hypomnema/"><span>新しい記事 →</span>Hypomnema｜スマホで書いて、そのまま整えるノート</a></div><a href="/blog/">← 記事一覧へ</a></nav>
+</main>
+<footer class="base"><div class="rail"><span>© 2026 田中 志</span>
+<a href="/">ホーム</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/tools-books/">勉強の道具と本</a><a href="/affiliate/">買いもの手帖</a><a href="/about/">運営者について</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a><a href="/feed.xml">RSS</a></div><div class="rail affiliate-note">Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</div></footer>
+</body>
+</html>

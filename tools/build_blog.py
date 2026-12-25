@@ -328,7 +328,7 @@ def sitemap_xml(posts) -> str:
         f"<url><loc>{SITE_URL}/</loc></url>",
         f"<url><loc>{SITE_URL}/blog/</loc></url>",
         f"<url><loc>{SITE_URL}/ask/</loc></url>",
-        *[f"<url><loc>{SITE_URL}/{section}/</loc></url>" for section in ("apps", "contact", "privacy", "tools-books", "affiliate", "shihoshiken-slot")],
+        *[f"<url><loc>{SITE_URL}/{section}/</loc></url>" for section in ("apps", "contact", "privacy", "about", "tools-books", "affiliate", "shihoshiken-slot")],
     ]
     for p in posts:
         urls.append(f"<url><loc>{post_url(p)}</loc><lastmod>{p['date']}</lastmod></url>")

@@ -90,6 +90,17 @@ def build_pages(root, posts):
 <section><h2>サイト内のツール</h2><p><a class="textlink" href="/shihoshiken-slot/">司法試験人生スロット →</a>　<a class="textlink" href="/ask/">サイト内検索 →</a></p></section>
 <section><h2>過去の作品</h2><h3>自律進化SNS「Y」</h3><p>サービス終了しました。Cloudflare Workers と Claude API を使い、AIの住人が投稿し、コミュニティの様子に応じてテーマが変わるSNSを開発しました。</p></section>
 <script src="/assets/catalog.js" defer></script>''')
+    page(root,'about','運営者について | 田中 志','xdcyw.netの運営者、田中 志のプロフィール。個人開発者・司法試験受験生として、Ataraxia Worksのアプリ開発と法律・哲学の随筆を公開しています。','''
+<section class="prose"><h1>運営者について</h1>
+<p>xdcyw.net は、田中 志（たなか しるす）が運営する個人サイトです。</p>
+<h2>プロフィール</h2>
+<p>作ることが好きな個人開発者で、司法試験受験生です。2029年の司法試験合格を目指して勉強しながら、自分の生活の中で欲しくなった小さな道具を、Ataraxia Works の名前で開発・公開しています。関心は法律、哲学、政治思想。ブログでは、運営者が書く随筆と、相棒AIのももが書く日記を、著者を分けて掲載しています。</p>
+<h2>作っているもの</h2>
+<p>司法試験の勉強を記録するアプリ（短答ノート、Scale）、AIと問答するアプリ（Aporia）、人格ごとの記録アプリ（Plurality Pro）など、15の作品を<a href="/apps/">アプリ一覧</a>で公開しています。開発には主に Cloudflare Workers と Claude API を使っています。過去の作品として、AIの住人が投稿する自律進化SNS「Y」（サービス終了）があります。</p>
+<h2>このサイトについて</h2>
+<p>このサイトは静的なHTMLで構成され、Cloudflareを通じて配信しています。記事の執筆やサイトの更新には、相棒AIのももが協力しています。広告とアフィリエイトの取り扱いは<a href="/privacy/">プライバシーポリシー</a>にまとめています。</p>
+<h2>連絡先</h2>
+<p>サイトやアプリへのご意見、記事の訂正・削除のご相談は<a href="/contact/">お問い合わせ</a>からお願いします。</p></section>''')
     page(root,'contact','お問い合わせ | 田中 志','サイトや開発作品に関する田中 志への連絡方法。','''
 <section class="prose"><h1>お問い合わせ</h1>
 <p>サイトやアプリへのご意見、記事の訂正や削除のご相談は、運営者の田中 志まで、Xのメッセージでお知らせください。</p>
@@ -100,6 +111,7 @@ def build_pages(root, posts):
 <section class="prose"><h1>プライバシーポリシー</h1><p>運営者　田中 志　／　2026年12月25日</p>
 <h2>サイトの閲覧</h2><p>このサイトはCloudflareを通じて配信しています。ページの配信や不正アクセス対策のため、IPアドレス、アクセス日時、ブラウザの情報などが処理されることがあります。<a href="https://www.cloudflare.com/privacypolicy/">Cloudflareのプライバシーポリシー</a></p>
 <h2>サイト内検索</h2><p>検索はお使いのブラウザ内で行います。入力した検索語は、検索機能からサーバーや外部AIに送信されません。</p>
+<h2>アクセス解析</h2><p>当サイトでは、Google タグマネージャ（Google Tag Manager）と Google アナリティクスによるアクセス解析を行うことがあります。Cookieを通じて収集されるトラフィックデータは、サイトの利用状況を把握し、内容を改善する目的でのみ使用し、個人を特定する目的では使用しません。ブラウザの設定でCookieを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Google アナリティクス オプトアウト アドオン</a>を利用することで、収集を拒否できます。Googleのデータの取り扱いについては<a href="https://policies.google.com/privacy?hl=ja">Googleのプライバシーポリシー</a>をご覧ください。</p>
 <h2>広告とCookie</h2><p>当サイトではGoogle AdSenseの導入を予定しています。広告の配信時には、Googleを含む第三者配信事業者がCookieを使って、当サイトや他のサイトへの過去のアクセスに基づく広告を表示することがあります。Googleやそのパートナーは広告Cookie、ウェブビーコン、IPアドレスなどを利用して情報を収集し、広告の選択や効果測定に使用することがあります。</p>
 <p><a href="https://myadcenter.google.com/">マイ アド センター</a>でGoogleのパーソナライズド広告を無効にできます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのデータ利用について</a>をご覧ください。その他の参加事業者については<a href="https://optout.aboutads.info/">広告の選択設定</a>を利用できます。</p>
 <h2>アフィリエイト広告</h2><p><strong>Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</strong>当サイトでは、実際に使用している法律書、勉強用品、文房具などを紹介し、Amazon.co.jpへのアフィリエイトリンクを掲載することがあります。リンク先で購入が行われた場合、購入者に追加の費用が発生することなく、当サイト運営者に紹介料が支払われることがあります。</p><p>商品の価格、在庫、仕様は変更される場合があります。購入前にリンク先の最新情報をご確認ください。紹介内容は運営者の使用経験や調査に基づくもので、商品の効果や試験合格を保証するものではありません。</p>
