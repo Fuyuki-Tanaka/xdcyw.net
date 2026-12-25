@@ -152,3 +152,8 @@ footer.base{padding-top:44px}
 .lookup{margin:24px 0 12px;display:block;font-size:14px;color:var(--sub)}
 .lookup input{display:block;margin:8px 0;width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
 #count{font-size:14px;color:var(--sub);margin-bottom:12px}
+
+.affiliate-note{padding-top:0!important;border-top:0!important;font-size:12px}
+.pr-note{border:1px solid var(--border);background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:20px 0 28px}
+.affiliate-card{grid-template-columns:1fr auto}
+.catalog h2{margin-top:34px}

@@ -33,7 +33,11 @@ def inline(md: str) -> str:
     s = html.escape(md)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img alt="\1" src="\2">', s)
-    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    def link(m):
+        label, url = m.group(1), m.group(2)
+        rel = ' rel="sponsored nofollow noopener" target="_blank"' if 'amazon.co.jp/' in url else ''
+        return f'<a href="{url}"{rel}>{label}</a>'
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", s)
     return s
@@ -159,6 +163,7 @@ def post_page(p, newer=None, older=None) -> str:
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/reading.css">
 {STYLE}
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json.dumps(p['title'], ensure_ascii=False)},"description":{json.dumps(p['description'], ensure_ascii=False)},"datePublished":"{p['date']}","author":{{"@type":"Person","name":"{'もも' if p['author']=='momo' else SITE_NAME}"}},"publisher":{{"@type":"Person","name":"{SITE_NAME}"}},"mainEntityOfPage":"{post_url(p)}"}}</script>
 </head>
 <body class="reading">
 {NAV}
@@ -297,7 +302,7 @@ def sitemap_xml(posts) -> str:
         f"<url><loc>{SITE_URL}/</loc></url>",
         f"<url><loc>{SITE_URL}/blog/</loc></url>",
         f"<url><loc>{SITE_URL}/ask/</loc></url>",
-        *[f"<url><loc>{SITE_URL}/{section}/</loc></url>" for section in ("apps", "contact", "privacy", "shihoshiken-slot")],
+        *[f"<url><loc>{SITE_URL}/{section}/</loc></url>" for section in ("apps", "contact", "privacy", "tools-books", "shihoshiken-slot")],
     ]
     for p in posts:
         urls.append(f"<url><loc>{post_url(p)}</loc><lastmod>{p['date']}</lastmod></url>")

@@ -80,7 +80,7 @@ def build_pages(root, posts):
 <section class="bio"><img src="/assets/momo.svg" width="92" height="92" alt="ピンク髪のもも"><div><h2>このサイトと、ももについて</h2>
 <p>司法試験の勉強で使うタイマーから、眠る前に言葉を水に流す道具まで。自分の生活の中で欲しくなったものを、Ataraxia Works の名前で作っています。</p>
 <p>ももは、ピンク髪の相棒AIです。私が書く随筆と、ももが日々の出来事を綴る日記は、著者を分けて掲載しています。</p>
-<a class="textlink" href="/blog/2026-10-30-momo-ni-kiku/">以前のチャットの仕組みを読む →</a>　<a class="textlink" href="/ask/">サイト内検索 →</a></div></section>''')
+<a class="textlink" href="/blog/2026-10-30-momo-ni-kiku/">以前のチャットの仕組みを読む →</a>　<a class="textlink" href="/ask/">サイト内検索 →</a>　<a class="textlink" href="/tools-books/">勉強の道具と本 →</a></div></section>''')
     buttons=''.join(f'<button type="button" aria-pressed="false">{x}</button>' for x in dict.fromkeys(a[2] for a in APPS))
     page(root,'apps','Ataraxia Works | 田中 志','田中 志の開発作品。法律の勉強、記録、暮らしのためのアプリを用途別に紹介します。',f'''
 <section class="catalog" id="works"><div class="eyebrow">開発作品</div><h1>Ataraxia Works</h1>
@@ -102,9 +102,35 @@ def build_pages(root, posts):
 <h2>サイト内検索</h2><p>検索はお使いのブラウザ内で行います。入力した検索語は、検索機能からサーバーや外部AIに送信されません。</p>
 <h2>広告とCookie</h2><p>当サイトではGoogle AdSenseの導入を予定しています。広告の配信時には、Googleを含む第三者配信事業者がCookieを使って、当サイトや他のサイトへの過去のアクセスに基づく広告を表示することがあります。Googleやそのパートナーは広告Cookie、ウェブビーコン、IPアドレスなどを利用して情報を収集し、広告の選択や効果測定に使用することがあります。</p>
 <p><a href="https://myadcenter.google.com/">マイ アド センター</a>でGoogleのパーソナライズド広告を無効にできます。詳しくは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのデータ利用について</a>をご覧ください。その他の参加事業者については<a href="https://optout.aboutads.info/">広告の選択設定</a>を利用できます。</p>
+<h2>アフィリエイト広告</h2><p><strong>Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</strong>当サイトでは、実際に使用している法律書、勉強用品、文房具などを紹介し、Amazon.co.jpへのアフィリエイトリンクを掲載することがあります。リンク先で購入が行われた場合、購入者に追加の費用が発生することなく、当サイト運営者に紹介料が支払われることがあります。</p><p>商品の価格、在庫、仕様は変更される場合があります。購入前にリンク先の最新情報をご確認ください。紹介内容は運営者の使用経験や調査に基づくもので、商品の効果や試験合格を保証するものではありません。</p>
 <h2>お問い合わせと外部サービス</h2><p>Xでいただいた情報は、お問い合わせへの対応と不具合の調査に利用します。Xや、作品一覧から移動する各アプリの情報の取り扱いは、それぞれのサービスでご確認ください。</p><a href="/contact/">運営者に問い合わせる →</a></section>''')
+
+    affiliate_items = [
+        ('有斐閣判例六法 令和9年版','4641003475','条文の横で判例の要点を確認するための六法。勉強中に条文と判例を行き来する入口として使っています。'),
+        ('2027年版 完全整理択一六法 民法','4844924796','民法を条文順に整理し、趣旨・要件・効果と関連判例を確認するための逐条型テキストです。'),
+        ('伊藤塾 合格セレクション 民法 2026','4535529108','民法の短答過去問を解き、間違えた問題を復習へ回すための問題集です。'),
+        ('民法演習サブノート210問 第3版','4335360207','短い事例で民法の論点を考え、答案構成の練習につなげるための演習書です。'),
+        ('短答過去問パーフェクト 憲法 2027年対策','486466711X','憲法の短答過去問を体系順に解き、○・△・×で復習対象を分けるために使っています。'),
+        ('短答過去問パーフェクト 刑法 2027年対策','4864667179','刑法の短答過去問を体系順に解き、間違えた肢の理由を掘り下げるために使っています。'),
+        ('LAMY AL-star ブラックパープル EF','B002XBZBS0','答案構成や勉強メモを書くための万年筆。細い字で紙面に情報を詰めたいときに選んだ一本です。'),
+    ]
+    affiliate_cards = [
+        f'<a class="product affiliate-card" href="https://www.amazon.co.jp/dp/{asin}?tag=ncc1030-22" rel="sponsored nofollow noopener" target="_blank"><span><b>{name}</b><small>PR・Amazonで見る ↗</small></span><p>{desc}</p></a>'
+        for name, asin, desc in affiliate_items
+    ]
+    page(root,'tools-books','司法試験の勉強の道具と本 | 田中 志','司法試験・予備試験の勉強で実際に使っている法律書、過去問集、万年筆を紹介します。',f"""
+<section class="catalog"><div class="eyebrow">PR・勉強の道具と本</div><h1>司法試験の勉強で使っている本と道具</h1>
+<p>予備試験・司法試験の勉強で実際に手元に置いている本と、答案構成に使う万年筆をまとめました。買えば合格する道具ではなく、条文・判例・過去問を行き来し、間違いを復習へ回すための道具です。</p>
+<p class="pr-note"><strong>PR</strong>　このページにはAmazonアソシエイトのリンクを含みます。Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。価格と在庫はリンク先でご確認ください。</p>
+<h2>六法と逐条整理</h2><div class="products">{affiliate_cards[0]}{affiliate_cards[1]}</div>
+<h2>民法の演習</h2><div class="products">{affiliate_cards[2]}{affiliate_cards[3]}</div>
+<h2>短答過去問</h2><div class="products">{affiliate_cards[4]}{affiliate_cards[5]}</div>
+<h2>書く道具</h2><div class="products">{affiliate_cards[6]}</div>
+<section class="prose"><h2>選び方</h2><p>本は、読むためだけではなく「間違えた理由を次に使える形へ変える」ために選んでいます。六法で条文と判例を確認し、択一六法で知識を条文順に並べ直し、過去問で使えるかどうかを試す。演習書では、知識を答案の構成へ変換する練習をします。</p><p>万年筆は、長時間の暗記ではなく、考えを紙に出して構造を見るための道具です。字幅や握り心地は人によって合うものが違うため、可能なら実物で書き味を確かめてください。</p></section></section>""")
+
     results = [
         ('/shihoshiken-slot/','司法試験人生スロット','ゲーム','大学から司法修習までの法曹人生をリールで決めるゲーム。'),
+        ('/tools-books/','勉強の道具と本','PR','司法試験・予備試験の勉強で実際に使っている法律書、過去問集、万年筆。'),
         ('https://conceptism.xdcyw.net/','未央教','関連サイト','旧・概念教。概念経と未央書を読む。'),
     ]
     for key,name,group,desc in APPS:
