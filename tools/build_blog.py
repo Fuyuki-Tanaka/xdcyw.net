@@ -136,11 +136,6 @@ def parse_post(path: Path):
     }
 
 
-def author_badge(p) -> str:
-    if p["author"] == "momo":
-        return '<span class="author author-momo">🍑 もも</span>'
-    return '<span class="author author-sirusu">✒ 田中 志</span>'
-
 
 def post_url(p) -> str:
     return f"{SITE_URL}/blog/{p['date']}-{p['slug']}/"
@@ -184,7 +179,7 @@ def post_page(p, newer=None, older=None) -> str:
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} {BLOG_TITLE}" href="/feed.xml">
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/reading.css?v=3">
+<link rel="stylesheet" href="/assets/reading.css?v=4">
 {STYLE}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json.dumps(p['title'], ensure_ascii=False)},"description":{json.dumps(p['description'], ensure_ascii=False)},"datePublished":"{p['date']}","author":{{"@type":"Person","name":"{'もも' if p['author']=='momo' else SITE_NAME}"}},"publisher":{{"@type":"Person","name":"{SITE_NAME}"}},"mainEntityOfPage":"{post_url(p)}"}}</script>
 </head>
@@ -194,10 +189,11 @@ def post_page(p, newer=None, older=None) -> str:
 <main class="wrap">
 {'<aside class="note">この記事は公開当時の記録です。現在、AIチャットは休止中です。<a href="/ask/">サイト内検索へ →</a></aside>' if p['slug']=='momo-ni-kiku' else ''}
 <article>
-<div class="date">{p['date']}{author_badge(p)}</div>
+<div class="date">{p['date']}</div>
 <h1>{html.escape(p['title'])}</h1>
 {toc_html(p)}
 {p['body_html']}
+<p class="signature">文：{'もも（相棒AI）' if p['author']=='momo' else '田中 志'}</p>
 </article>
 <nav class="post-nav">{pn}<a href="/blog/">← 記事一覧へ</a></nav>
 </main>
@@ -210,7 +206,7 @@ def post_page(p, newer=None, older=None) -> str:
 def index_page(posts) -> str:
     items = "\n".join(
         f"""<a class="post-item" href="/blog/{p['date']}-{p['slug']}/" data-author="{p['author']}" data-text="{html.escape((p['title'] + ' ' + p['description']).lower())}">
-<div class="post-date">{p['date']}{author_badge(p)}</div>
+<div class="post-date">{p['date']}</div>
 <div class="post-name">{html.escape(p['title'])}</div>
 {f'<div class="post-desc">{html.escape(p["description"])}</div>' if p['description'] else ''}
 </a>"""
@@ -232,7 +228,7 @@ def index_page(posts) -> str:
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} {BLOG_TITLE}" href="/feed.xml">
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/reading.css?v=3">
+<link rel="stylesheet" href="/assets/reading.css?v=4">
 {STYLE}
 </head>
 <body class="reading">
@@ -245,8 +241,8 @@ def index_page(posts) -> str:
 <input type="search" id="q" placeholder="記事を検索（タイトル・概要）" aria-label="記事を検索">
 <div class="filters">
 <button type="button" data-f="all" class="active">すべて</button>
-<button type="button" data-f="sirusu">✒ 田中 志</button>
-<button type="button" data-f="momo">🍑 もも</button>
+<button type="button" data-f="sirusu">田中 志</button>
+<button type="button" data-f="momo">もも</button>
 </div>
 </div>
 <div class="post-list" style="margin-top:16px;" id="list">
@@ -354,7 +350,7 @@ def strip_md(md: str) -> str:
 KNOWLEDGE_INTRO = """# サイト概要
 xdcyw.net は田中 志（Tanaka Sirusu）の個人サイトです。
 田中 志は、作ることが好きな開発者で、司法試験受験生です。2029年の司法試験合格を目指して勉強しながら、Cloudflare Workers と Claude API を相棒に個人開発をしています。開発作品は /apps/ に掲載しています。自律進化SNS「Y」はサービス終了しました。古い記事の記載よりこの情報を優先してください。
-ももは田中 志の相棒AIで、このサイトでは案内役をしています。ブログには、ももが書く「もも日記」の記事もあります（著者バッジ「🍑 もも」の記事）。
+ももは田中 志の相棒AIで、このサイトでは案内役をしています。ブログには、ももが書く「もも日記」の記事もあります（各記事の最後に著者を明記しています）。
 
 # 未央教について
 未央教（旧称・概念教）は、田中 志が創設した思想的宗教です。公式サイトは conceptism.xdcyw.net です。

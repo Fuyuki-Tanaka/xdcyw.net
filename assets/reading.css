@@ -43,12 +43,10 @@ p.blog-sub { color: var(--sub); font-size: 14px; margin-top: 6px; }
 .post-date { font-size: 12px; color: var(--sub); }
 .post-name { font-size: 17px; font-weight: 650; line-height: 1.55; margin-top: 3px; }
 .post-desc { font-size: 13.5px; color: var(--sub); margin-top: 3px; line-height: 1.7; }
-.author {
-  display: inline-block; font-size: 11px; font-weight: 700; line-height: 1.6;
-  padding: 0 8px; border-radius: 999px; margin-left: 8px; vertical-align: 1px;
+.signature {
+  margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
+  color: var(--sub); font-size: 13px; text-align: right;
 }
-.author-momo { background: var(--momo-bg); color: var(--momo-text); border: 1px solid var(--momo-border); }
-.author-sirusu { background: var(--tile); color: var(--sub); border: 1px solid var(--border); }
 
 /* ---------- article ---------- */
 article { font-size: 16px; overflow-wrap: anywhere; }
