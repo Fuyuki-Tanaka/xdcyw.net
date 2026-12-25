@@ -184,7 +184,7 @@ def post_page(p, newer=None, older=None) -> str:
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} {BLOG_TITLE}" href="/feed.xml">
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/reading.css">
+<link rel="stylesheet" href="/assets/reading.css?v=3">
 {STYLE}
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"BlogPosting","headline":{json.dumps(p['title'], ensure_ascii=False)},"description":{json.dumps(p['description'], ensure_ascii=False)},"datePublished":"{p['date']}","author":{{"@type":"Person","name":"{'もも' if p['author']=='momo' else SITE_NAME}"}},"publisher":{{"@type":"Person","name":"{SITE_NAME}"}},"mainEntityOfPage":"{post_url(p)}"}}</script>
 </head>
@@ -232,7 +232,7 @@ def index_page(posts) -> str:
 <meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} {BLOG_TITLE}" href="/feed.xml">
 <link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/reading.css">
+<link rel="stylesheet" href="/assets/reading.css?v=3">
 {STYLE}
 </head>
 <body class="reading">
