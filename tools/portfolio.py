@@ -28,7 +28,7 @@ def app_url(key):
 def card(app):
     key,name,group,desc=app
     return f'''<a class="product" href="{app_url(key)}" data-group="{group}">
-<img src="/assets/icons/{key}.svg" width="52" height="52" alt="">
+<img src="/assets/icons/{key}.{'png' if key == 'tanto' else 'svg'}"{' style="border-radius:12px"' if key=='tanto' else ''} width="52" height="52" alt="">
 <span><b>{name}</b><small>{group}</small></span><i>↗</i><p>{desc}</p></a>'''
 
 EXCERPTS = {
