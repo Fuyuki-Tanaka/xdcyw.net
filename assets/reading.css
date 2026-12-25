@@ -129,3 +129,19 @@ article img[src="/assets/orient-bambino-brown.webp"] {
   object-position: 80% center;
   margin: 0 auto;
 }
+
+/* Show the dial from the same full-length photograph. */
+article p:has(> img[src$="orient-bambino-brown.webp#dial"]) {
+  width: min(100%, 490px);
+  margin-inline: auto;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 10px;
+}
+article p > img[src$="orient-bambino-brown.webp#dial"] {
+  display: block;
+  width: 256%;
+  max-width: none;
+  height: auto;
+  transform: translate(-27.2%, -31.6%);
+}
