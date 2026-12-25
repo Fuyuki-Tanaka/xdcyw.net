@@ -124,6 +124,10 @@ def parse_post(path: Path):
     m = re.match(r"(\d{4}-\d{2}-\d{2})-(.+)", path.stem)
     date, slug = (m.group(1), m.group(2)) if m else ("", path.stem)
     body_html, toc = render_markdown(body)
+    if "<p>[ink-calculator]</p>" in body_html:
+        widget = (ROOT / "tools" / "ink-calculator.html").read_text(encoding="utf-8")
+        body_html = body_html.replace("<p>[ink-calculator]</p>", widget)
+        body = body.replace("[ink-calculator]", "")
     return {
         "date": meta.get("date", date),
         "slug": slug,

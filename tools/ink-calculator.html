@@ -1,0 +1,43 @@
+<style>
+.ink-cost {margin:1.5em 0;padding:18px;background:var(--tile);border-block:1px solid var(--border)}
+.ink-cost label {display:grid;grid-template-columns:1fr 5em auto;align-items:center;gap:8px;margin-bottom:12px}
+.ink-cost input {width:100%;box-sizing:border-box;text-align:right;padding:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;border-radius:5px}
+.ink-cost output {display:block;border-top:1px solid var(--border);padding-top:12px;white-space:pre-line;line-height:1.85}
+.ink-cost strong {color:var(--accent)}
+.ink-cost button {font:inherit;font-size:14px;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:10px 0 0}
+</style>
+<div class="ink-cost" hidden>
+<label>カートリッジ 5本<input type="number" inputmode="numeric" min="1" max="99999" value="990" required>円</label>
+<label>ボトル 50mL<input type="number" inputmode="numeric" min="1" max="99999" value="3630" required>円</label>
+<label>コンバーター<input type="number" inputmode="numeric" min="0" max="99999" value="800" required>円</label>
+<output aria-live="polite"></output>
+<button type="button">最初の金額に戻す</button>
+</div>
+<script>
+(() => {
+  const box = document.currentScript.previousElementSibling;
+  const fields = [...box.querySelectorAll('input')];
+  const result = box.querySelector('output');
+  const yen = n => n.toLocaleString('ja-JP') + '円';
+  function update() {
+    if (fields.some(field => !field.validity.valid)) {
+      result.textContent = '金額は1〜99,999円の整数で入力してください。コンバーターは0円でも計算できます。';
+      return;
+    }
+    const [pack, ink, converter] = fields.map(field => field.valueAsNumber);
+    const diff = pack * 8 - ink - converter;
+    result.textContent = 'カートリッジ8箱　' + yen(pack * 8) + '\nボトルとコンバーター　' + yen(ink + converter) + '\n';
+    const line = document.createElement('strong');
+    line.textContent = diff === 0 ? 'どちらも同じ金額です。' :
+      (diff > 0 ? 'ボトル' : 'カートリッジ') + 'のほうが' + yen(Math.abs(diff)) + '安くなります。';
+    result.append(line);
+  }
+  box.addEventListener('input', update);
+  box.querySelector('button').onclick = () => {
+    fields.forEach(field => field.value = field.defaultValue);
+    update();
+  };
+  update();
+  box.hidden = false;
+})();
+</script>

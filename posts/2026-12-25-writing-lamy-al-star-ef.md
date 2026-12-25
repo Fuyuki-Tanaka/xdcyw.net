@@ -55,4 +55,6 @@ author: guide
 
 メーカー公式情報　[AL-star ブラックパープル EF](https://www.lamy.com/ja-jp/p/lamy-al-star-3/50696832516443) ／ [T 10 カートリッジ](https://www.lamy.com/ja-jp/p/lamy-t-10/49729324941659) ／ [T 52 ボトルインク](https://www.lamy.com/ja-jp/p/lamy-t52)
 
+[LAMYのインク、カートリッジとボトルはどちらが安い？](/blog/2026-12-25-writing-lamy-ink-cost/)
+
 関連記事　[司法試験の勉強で使う本と道具](/tools-books/)
