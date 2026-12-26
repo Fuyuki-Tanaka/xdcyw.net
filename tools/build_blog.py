@@ -133,6 +133,7 @@ def parse_post(path: Path):
         "slug": slug,
         "title": meta.get("title", slug),
         "description": meta.get("description", ""),
+        "kana": meta.get("byline") == "しるす",
         "author": meta["author"] if meta.get("author") in ("momo", "guide") else "sirusu",
         "body_html": body_html,
         "toc": toc,
@@ -167,9 +168,9 @@ def post_page(p, newer=None, older=None) -> str:
             links += (f'<a class="next" href="/blog/{newer["date"]}-{newer["slug"]}/">'
                       f'<span>新しい記事 →</span>{html.escape(newer["title"])}</a>')
         pn = f'<div class="pn-links">{links}</div>'
-    credit = "もも（相棒AI）" if p["author"] == "momo" else SITE_NAME
+    credit = "もも（相棒AI）" if p["author"] == "momo" else ("しるす" if p["kana"] else SITE_NAME)
     signature = "" if p["author"] == "guide" else f'<p class="signature">文：{credit}</p>'
-    name = "もも" if p["author"] == "momo" else SITE_NAME
+    name = "もも" if p["author"] == "momo" else ("しるす" if p["kana"] else SITE_NAME)
     author_json = "" if p["author"] == "guide" else '"author":{"@type":"Person","name":' + json.dumps(name, ensure_ascii=False) + '},'
     return f"""<!DOCTYPE html>
 <html lang="ja">
@@ -372,7 +373,7 @@ xdcyw.net は田中 志（Tanaka Sirusu）の個人サイトです。
 def knowledge_js(posts) -> str:
     text = KNOWLEDGE_INTRO
     for p in posts:
-        author = "もも" if p["author"] == "momo" else "田中 志"
+        author = "もも" if p["author"] == "momo" else ("しるす" if p["kana"] else "田中 志")
         label = "購入ガイド" if p["author"] == "guide" else "著者：" + author
         head = (f"\n## {p['title']}（{p['date']}、{label}）\n"
                 f"URL: {post_url(p)}\n"

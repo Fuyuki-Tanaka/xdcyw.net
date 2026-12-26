@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>司法試験受験生がAIエージェントを活用してiOSアプリを開発した話 | ブログ | 田中 志</title>
+<meta name="description" content="自分の短答対策用に作ったWebアプリ「短答ノート」を、CapacitorとGitHub ActionsでiOSアプリにしてApp Storeに申請するまで。">
+<link rel="canonical" href="https://xdcyw.net/blog/2026-12-26-tanto-note-ios/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="司法試験受験生がAIエージェントを活用してiOSアプリを開発した話">
+<meta property="og:description" content="自分の短答対策用に作ったWebアプリ「短答ノート」を、CapacitorとGitHub ActionsでiOSアプリにしてApp Storeに申請するまで。">
+<meta property="og:url" content="https://xdcyw.net/blog/2026-12-26-tanto-note-ios/">
+<meta property="og:site_name" content="田中 志">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="田中 志 ブログ" href="/feed.xml">
+<link rel="icon" href="/assets/momo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/reading.css?v=4">
+<meta name="google-adsense-account" content="ca-pub-9629240824654286">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3RK4TDJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"司法試験受験生がAIエージェントを活用してiOSアプリを開発した話","description":"自分の短答対策用に作ったWebアプリ「短答ノート」を、CapacitorとGitHub ActionsでiOSアプリにしてApp Storeに申請するまで。","datePublished":"2026-12-26","author":{"@type":"Person","name":"しるす"},"publisher":{"@type":"Person","name":"田中 志"},"mainEntityOfPage":"https://xdcyw.net/blog/2026-12-26-tanto-note-ios/"}</script>
+</head>
+<body class="reading">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3RK4TDJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="mast"><div class="rail">
+<a class="brand" href="/"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40"><path fill="#7763c7" d="M17 0Q19 17 35 19Q20 21 17 38Q15 21 0 19Q15 17 17 0"/><path fill="#fa997d" d="M33 0Q34 6 40 7Q34 8 33 14Q32 8 26 7Q32 6 33 0"/></svg>xdcyw.net</a>
+<nav aria-label="メイン"><a href="/#links">関連サイト</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/contact/">お問い合わせ</a></nav>
+<a class="ask" href="/ask/"><img src="/assets/momo.svg" width="30" height="30" alt="">サイト内検索</a>
+</div></header>
+<main class="wrap">
+
+<article>
+<div class="date">2026-12-26</div>
+<h1>司法試験受験生がAIエージェントを活用してiOSアプリを開発した話</h1>
+<nav class="toc" aria-label="目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#sec-1">開発の経緯</a></li><li class="toc-h2"><a href="#sec-2">技術構成</a></li><li class="toc-h2"><a href="#sec-3">WebアプリからiOSアプリへ</a></li><li class="toc-h2"><a href="#sec-4">AIエージェントによる開発</a></li><li class="toc-h2"><a href="#sec-5">マネタイズ</a></li><li class="toc-h2"><a href="#sec-6">App Storeへの申請</a></li><li class="toc-h2"><a href="#sec-7">おわりに</a></li></ol></nav>
+<p>司法試験・予備試験の短答式試験向け学習管理アプリ「短答ノート」を開発しました。</p>
+<p>もともとは自分の勉強のために作ったWebアプリですが、せっかくなのでApp Storeでの配信を目指すことにしました。</p>
+<p>執筆時点ではAppleの審査待ちです。</p>
+<h2 id="sec-1">開発の経緯</h2>
+<p>短答式試験の勉強をしていると、間違えた問題や理解が曖昧な問題を管理する必要が出てきます。</p>
+<p>例えば、消去法でなんとか正解した問題。丸をつけて次に進むと、後から見返したときには自信を持って解けた問題と区別がつきません。</p>
+<p>そこで短答ノートでは、そういう問題に△をつけておくと、翌日、間違えた問題と一緒に復習できるようにしました。復習した後は、難しさに応じて次の復習日が決まります。</p>
+<p>もともと趣味でWebアプリを開発していたこともあり、比較的軽い気持ちで開発を始めました。</p>
+<h2 id="sec-2">技術構成</h2>
+<ul><li>フロントエンド　Vanilla JavaScript</li><li>ホスティング　Cloudflare Pages</li><li>iOSアプリ化　Capacitor</li><li>CI/CD　GitHub Actions</li><li>広告　Google AdMob</li><li>課金　Appleのアプリ内課金</li><li>開発支援　ChatGPT / Codex</li></ul>
+<p>問題文や解説は収録していません。手元の問題集を解いて、アプリには問題番号と結果を記録します。</p>
+<p>学習データは端末内で管理するため、独自のバックエンドサーバーは用意していません。端末間の自動同期はできませんが、JSON形式でバックアップを書き出して復元できます。</p>
+<h2 id="sec-3">WebアプリからiOSアプリへ</h2>
+<p>今回はCapacitorを利用して、既存のWebアプリをiOSアプリ化しました。</p>
+<p>復習日の計算や学習記録の画面はそのまま活用しつつ、広告配信やアプリ内課金といったネイティブ機能を追加できるのが魅力です。</p>
+<p>ビルドにはGitHub ActionsのmacOS環境を使いました。手動で配信用のワークフローを起動すると、XcodeでのビルドからApp Store Connectへのアップロードまで自動で進みます。</p>
+<p>実機での動作確認にはTestFlightを利用しました。</p>
+<h2 id="sec-4">AIエージェントによる開発</h2>
+<p>今回の開発で特に面白かったのが、AIエージェントの活用です。</p>
+<p>コードの生成はもちろん、GitHubでのプルリクエストの作成、CI/CDの構築、ビルドエラーの解析と修正、さらにはApp Store Connect上での申請作業まで、かなりの部分をAIに任せています。</p>
+<p>寝る前に開発方針を伝えておき、寝ている間に実装やビルドを進めてもらうという使い方もしました。</p>
+<p>一方で、実機を触ってみて「毎回これを入力するのは面倒だな」と感じるのは、問題集を解いている自分です。例えば、まとめて記録するときは△と×だけ先に入力して、残りを一括で○にできるようにしています。</p>
+<p>2026年は個人的にAIエージェント元年だったと感じていますが、今回の開発はまさにそれを実感する機会になりました。</p>
+<h2 id="sec-5">マネタイズ</h2>
+<p>無料版ではAdMobによる広告を配信し、月額課金によって広告を非表示にできる仕組みを採用しました。</p>
+<p>個人開発でもApple Developer Programの年会費などの固定費が発生するため、ある程度は収益化したいと考えています。</p>
+<p>とはいえ、自分自身も受験生なので、基本的な学習機能は無料で利用できるようにしています。</p>
+<h2 id="sec-6">App Storeへの申請</h2>
+<p>初回申請では、Appleからガイドライン2.1に基づく追加情報の提出を求められました。</p>
+<p>実機での操作動画やアプリの利用目的、外部サービス、課金機能に関する説明などです。広告や課金機能を実装したこともあり、プライバシー申告やトラッキング許可への対応にもそれなりに時間がかかりました。</p>
+<p>現在はバージョン2.0として再申請しています。</p>
+<p>まだ正式リリースすらしていないのに、既にバージョン2.0です。</p>
+<h2 id="sec-7">おわりに</h2>
+<p>AIエージェントの進化によって、個人でアプリを開発し、配信や収益化の準備まで進めるハードルは相当下がったように感じます。</p>
+<p>今後も自分自身がユーザーとして利用しながら、機能の追加や改善を行っていく予定です。</p>
+<p>なお、司法試験の勉強を効率化するためにアプリを開発した結果、<strong>アプリ開発によって司法試験の勉強時間が減少する</strong>という致命的なバグが発生しています。</p>
+<p>こちらについては修正の目処が立っていません。</p>
+<p class="signature">文：しるす</p>
+</article>
+<nav class="post-nav"><div class="pn-links"><a class="prev" href="/blog/2026-12-26-momo-diary/"><span>← 古い記事</span>もも日記 2026年12月26日</a></div><a href="/blog/">← 記事一覧へ</a></nav>
+</main>
+<footer class="base"><div class="rail"><span>© 2026 田中 志</span>
+<a href="/">ホーム</a><a href="/apps/">アプリ</a><a href="/blog/">ブログ</a><a href="/tools-books/">勉強の道具と本</a><a href="/affiliate/">買いもの手帖</a><a href="/about/">運営者について</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a><a href="/feed.xml">RSS</a></div><div class="rail affiliate-note">Amazon のアソシエイトとして、田中 志は適格販売により収入を得ています。</div></footer>
+</body>
+</html>

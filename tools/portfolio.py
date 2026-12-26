@@ -167,7 +167,7 @@ def build_pages(root, posts):
     for key,name,group,desc in APPS:
         results.append((app_url(key),name,group,desc))
     for post in posts:
-        author={'guide':'購入ガイド', 'momo':'もも', 'sirusu':'田中 志'}[post['author']]
+        author='しるす' if post['kana'] else {'guide':'購入ガイド', 'momo':'もも', 'sirusu':'田中 志'}[post['author']]
         results.append((f"/blog/{post['date']}-{post['slug']}/",post['title'],author+'　'+post['date'],post['description']))
     rows=''.join(f'<a class="line" href="{escape(url)}"><small>{escape(label)}</small><b>{escape(name)}</b><p>{escape(desc)}</p><i>→</i></a>\n' for url,name,label,desc in results)
     page(root,'ask','サイト内検索 | 田中 志','アプリ、関連サイト、ブログ記事のタイトルや概要から探せます。',f'''
