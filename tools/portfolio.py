@@ -48,14 +48,14 @@ def listing(posts):
 def page(root,path,title,desc,body):
     out=root/path
     out.mkdir(exist_ok=True)
-    url='https://xdcyw.net/'+(path+'/' if path else '')
+    url='https://www.xdcyw.net/'+(path+'/' if path else '')
     (out/'index.html').write_text(f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{url}"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://xdcyw.net/assets/desk.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.xdcyw.net/assets/desk.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="田中 志 ブログ">
 <link rel="icon" href="/assets/momo.svg">{STYLE}
 </head><body>{GTM_NOSCRIPT}{NAV}<main class="rail">{body}</main>{FOOT}</body></html>
@@ -109,7 +109,7 @@ def build_pages(root, posts):
 <p>サイトやアプリへのご意見、記事の訂正や削除のご相談は、下記のフォームからお送りください。Xのメッセージでも受け付けています。</p>
 <form class="contact-form" action="https://formsubmit.co/70cd0eb39e443de33aee607f9ae2eb05" method="POST">
 <input type="hidden" name="_subject" value="【xdcyw.net】お問い合わせ">
-<input type="hidden" name="_next" value="https://xdcyw.net/contact/thanks/">
+<input type="hidden" name="_next" value="https://www.xdcyw.net/contact/thanks/">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label>お名前（任意）<input type="text" name="name" autocomplete="name"></label>

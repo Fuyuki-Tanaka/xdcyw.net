@@ -26,7 +26,7 @@ BLOG_DIR = ROOT / "blog"
 SITE_NAME = "田中 志"
 BLOG_TITLE = "ブログ"
 BLOG_SUB = "考えたこと、作ったもの、日々の記録。"
-SITE_URL = "https://xdcyw.net"
+SITE_URL = "https://www.xdcyw.net"
 JST = timezone(timedelta(hours=9))
 
 def inline(md: str) -> str:
