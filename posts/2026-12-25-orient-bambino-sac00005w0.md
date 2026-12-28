@@ -43,3 +43,5 @@ author: guide
 ---
 
 製品仕様の参考　[オリエント バンビーノ SAC00005W0（neel）](https://neel.co.jp/products/sac00005w0)
+
+関連記事　[オリエント バンビーノのベルト交換｜21mmの選び方と20mm・22mmとの違い](/blog/2026-12-28-orient-bambino-strap/)
